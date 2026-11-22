@@ -10,6 +10,8 @@ import base64
 import html
 import io
 import json
+import os
+import re
 from datetime import date
 from pathlib import Path
 
@@ -128,6 +130,13 @@ footer {{ display:none !important; }}
 .f-quote {{ margin-top:14px; font-size:14px; color:var(--sub); }}
 .f-quote span {{ color:var(--ink); padding:1px 4px; border-radius:3px; }}
 .f-msg {{ margin-top:10px; font-size:16px; line-height:1.7; }}
+.f-quote span + span {{ margin-left:6px; }}
+.f-cnt {{ font-size:13px; font-weight:600; color:var(--sub); border:1px solid var(--line); border-radius:999px; padding:2px 10px; }}
+.f-why {{ list-style:none; padding:0; margin:8px 0 0; display:flex; flex-direction:column; gap:6px; font-size:15px; }}
+.f-why li span {{ padding:1px 4px; border-radius:3px; margin-right:6px; }}
+.f-why li em {{ font-style:normal; color:var(--sub); }}
+.f-why li em::before {{ content:'→ '; }}
+.f-msgs {{ margin:10px 0 0; padding-left:18px; font-size:16px; line-height:1.7; }}
 .f-q {{ margin-top:14px; padding:14px 16px; border-radius:10px; background:rgba(242,166,57,0.12); font-size:15px; line-height:1.6; }}
 .f-q b {{ display:block; font-size:13px; color:#a86a0e; margin-bottom:3px; }}
 .f-sug {{ margin-top:12px; padding:14px 16px; border-radius:10px; background:rgba(76,167,90,0.10); font-size:15px; }}
@@ -342,26 +351,113 @@ def evidence_html(e):
     return f'<div class="ev"><div class="ev-name">{name}</div><div class="ev-box">{box}<div class="ev-meta">{"".join(meta)}</div></div></div>'
 
 
-def finding_html(f):
-    v = f["verdict"]
+MAX_EVIDENCE = 3   # [final] 묶음 카드 하나에 보여줄 근거 조항 최대 개수
+
+
+def _quote_of(f):
     loc = f.get("location") or {}
-    quote = loc.get("text") or loc.get("ocr_text") or loc.get("description")
-    is_img = loc.get("modality") == "image"
-    no = f'<span class="f-no" style="background:{COLORS.get(v)}">{esc(f.get("id", "").lstrip("f"))}</span>' if is_img else ""
-    parts = [f'<div class="finding"><div class="f-top">{no}{badge(v)}<span class="f-label">{esc(f.get("label", ""))}</span>'
-             f'<span class="f-risk" style="color:{COLORS.get(v)}">위험도<b style="color:{COLORS.get(v)}">{f.get("risk", 0)}</b></span></div>']
-    if quote:
-        parts.append(f'<div class="f-quote">{"해당 부분" if is_img else "해당 표현"} <span style="background:{HL.get(v)}">{esc(quote)}</span></div>')
-        if is_img and loc.get("ocr_text") and loc.get("ocr_text") != quote:
-            parts.append(f'<div class="f-quote">이미지 속 문구 · {esc(loc["ocr_text"])}</div>')
+    return loc.get("text") or loc.get("ocr_text") or loc.get("description")
+
+
+def _ev_key(e):
+    return e.get("doc_id") or (e.get("doc", ""), e.get("clause", ""))
+
+
+def _merged_evidence(fs):
+    """같은 유형 finding들의 근거 조항을 중복 없이 모아, 많이 걸린 조항부터 최대 3개."""
+    order, count, first = {}, {}, {}
+    for f in fs:
+        for e in f.get("evidence") or []:
+            k = _ev_key(e)
+            if k not in order:
+                order[k], first[k] = len(order), e
+            count[k] = count.get(k, 0) + 1
+    keys = sorted(order, key=lambda k: (-count[k], order[k]))
+    return [first[k] for k in keys[:MAX_EVIDENCE]]
+
+
+_TAIL = re.compile(r"(이라|라서|라|이에요\.?|예요\.?|이며|이고)$")
+
+
+def _split_messages(fs):
+    """[final] 템플릿 문장('X'은(는) {이유}이라 {공통 문장})을 표현별 이유 + 공통 문장으로 나눔.
+    나눌 수 없으면 (None, 원문 목록)."""
+    rows = []
+    for f in fs:
+        q, m = _quote_of(f) or "", (f.get("message") or "").strip()
+        pre = f"'{q}'은(는) "
+        if not q or not m.startswith(pre):
+            return None, [m for m in dict.fromkeys(x.get("message", "").strip() for x in fs) if m]
+        rows.append((q, m[len(pre):]))
+    rests = [r for _, r in rows]
+    suf = os.path.commonprefix([r[::-1] for r in rests])[::-1]
+    cut = suf.find(" ")                      # 단어 경계에서 자름
+    suf = suf[cut + 1:] if cut >= 0 else ""
+    if len(suf) < 8 or any(len(r) <= len(suf) for r in rests):
+        return None, [m for m in dict.fromkeys(x.get("message", "").strip() for x in fs) if m]
+    reasons = {}                             # 이유가 같은 표현끼리 한 줄로
+    for q, r in rows:
+        why = _TAIL.sub("", r[: len(r) - len(suf)].strip()).strip()
+        reasons.setdefault(why, []).append(q)
+    return (reasons, suf.strip()), None
+
+
+def _group_findings(fs):
+    """[final] 같은 판정 + 같은 유형(label)은 카드 하나로 묶음. 순서는 처음 나온 순."""
+    groups = {}
+    for f in fs:
+        groups.setdefault((f["verdict"], f.get("label", "")), []).append(f)
+    return list(groups.values())
+
+
+def finding_html(fs):
+    """finding 묶음(같은 판정·유형) → 카드 하나. 표현은 박스로 나란히, 근거 조항은 한 번만."""
+    if isinstance(fs, dict):
+        fs = [fs]
+    f0 = fs[0]
+    v = f0["verdict"]
+    is_img = any((f.get("location") or {}).get("modality") == "image" for f in fs)
+    no = ""
+    if is_img:
+        nos = "·".join(f.get("id", "").lstrip("f") for f in fs)
+        no = f'<span class="f-no" style="background:{COLORS.get(v)};padding:0 6px">{esc(nos)}</span>'
+    risk = max(f.get("risk", 0) for f in fs)
+    cnt = f'<span class="f-cnt">{len(fs)}건</span>' if len(fs) > 1 else ""
+    parts = [f'<div class="finding"><div class="f-top">{no}{badge(v)}<span class="f-label">{esc(f0.get("label", ""))}</span>{cnt}'
+             f'<span class="f-risk" style="color:{COLORS.get(v)}">위험도<b style="color:{COLORS.get(v)}">{risk}</b></span></div>']
+    quotes = [q for q in dict.fromkeys(_quote_of(f) for f in fs) if q]
+    quote_at = len(parts)
+    if quotes:
+        chips = "".join(f'<span style="background:{HL.get(v)}">{esc(q)}</span>' for q in quotes)
+        parts.append(f'<div class="f-quote">{"해당 부분" if is_img else "해당 표현"} {chips}</div>')
+        if is_img:
+            for f in fs:
+                loc = f.get("location") or {}
+                if loc.get("ocr_text") and loc.get("ocr_text") != _quote_of(f):
+                    parts.append(f'<div class="f-quote">이미지 속 문구 · {esc(loc["ocr_text"])}</div>')
     # [final] 인물 감지는 '해당 부분 · 인물 n명' 바로 밑에 확인 질문 (설명 문장은 같은 말 반복이라 생략)
-    if f.get("message") and f.get("source") != "face":
-        parts.append(f'<div class="f-msg">{esc(f["message"])}</div>')
-    if f.get("review_question"):
-        parts.append(f'<div class="f-q"><b>확인해주세요</b>{esc(f["review_question"])}</div>')
-    if f.get("suggestion"):
-        parts.append(f'<div class="f-sug">✏️ 이렇게 바꿔보세요 · {esc(f["suggestion"])}</div>')
-    ev = f.get("evidence") or []
+    msg_fs = [f for f in fs if f.get("message") and f.get("source") != "face"]
+    if len(msg_fs) == 1:
+        parts.append(f'<div class="f-msg">{esc(msg_fs[0]["message"])}</div>')
+    elif msg_fs:
+        split, plain = _split_messages(msg_fs)
+        if split:
+            reasons, common = split
+            hl = HL.get(v)
+            items = "".join(
+                "<li>" + "".join(f'<span style="background:{hl}">{esc(q)}</span>' for q in qs)
+                + f"<em>{esc(why)}</em></li>" for why, qs in reasons.items())
+            if quotes and not is_img:   # 표현별 이유 줄이 '해당 표현'을 대신함 (같은 박스 두 번 X)
+                parts[quote_at] = '<div class="f-quote">해당 표현</div>'
+            parts.append(f'<ul class="f-why">{items}</ul><div class="f-msg">{esc(common)}</div>')
+        elif len(plain) == 1:
+            parts.append(f'<div class="f-msg">{esc(plain[0])}</div>')
+        else:
+            parts.append('<ul class="f-msgs">' + "".join(f"<li>{esc(m)}</li>" for m in plain) + "</ul>")
+    for key, cls, title in (("review_question", "f-q", "<b>확인해주세요</b>"), ("suggestion", "f-sug", "✏️ 이렇게 바꿔보세요 · ")):
+        for t in dict.fromkeys(f.get(key) for f in fs if f.get(key)):
+            parts.append(f'<div class="{cls}">{title}{esc(t)}</div>')
+    ev = _merged_evidence(fs)
     if ev:   # [W8] 근거가 있을 때만 표시 (VLM 로고·캐릭터 포함). 못 찾았을 때는 언급하지 않음
         parts.append('<div class="ev-title">근거 조항</div>')
         parts.append("".join(evidence_html(e) for e in ev))
@@ -382,7 +478,7 @@ def right_panel(res):
     n_v = sum(f["verdict"] == "위반" for f in fs)
     n_r = sum(f["verdict"] == "검토 필요" for f in fs)
     head = f'<div class="f-head">발견 항목 <b>{len(fs)}건</b> · 위반 {n_v} · 검토 필요 {n_r}</div>'
-    return day_banner(res) + head + "".join(finding_html(f) for f in fs)
+    return day_banner(res) + head + "".join(finding_html(g) for g in _group_findings(fs))
 
 
 # ---------------------------------------------------------------
