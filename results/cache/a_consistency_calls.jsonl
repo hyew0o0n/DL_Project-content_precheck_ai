@@ -1,0 +1,240 @@
+{"system": "ours", "id": "c01", "kind": "repeat", "k": 0, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": []}}
+{"system": "ours", "id": "c01", "kind": "repeat", "k": 1, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": []}}
+{"system": "ours", "id": "c01", "kind": "repeat", "k": 2, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": []}}
+{"system": "ours", "id": "c01", "kind": "repeat", "k": 3, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": []}}
+{"system": "ours", "id": "c01", "kind": "repeat", "k": 4, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": []}}
+{"system": "ours", "id": "c01", "kind": "variant1", "k": 0, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": []}}
+{"system": "llm", "id": "c01", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c01", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c01", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c01", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c01", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c01", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c02", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c02", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c02", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c02", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c02", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c02", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c02", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c02", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c02", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c02", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c02", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c02", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c03", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c03", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c03", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c03", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c03", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c03", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c03", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c03", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c03", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c03", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c03", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c03", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c04", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c04", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c04", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c04", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c04", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c04", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c04", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c04", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c04", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c04", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c04", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c04", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c05", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c05", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c05", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c05", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c05", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c05", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c05", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c05", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c05", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c05", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c05", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c05", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "ours", "id": "c06", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration:검토 필요", "exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1", "KFTC-SUBST-01"]}}
+{"system": "ours", "id": "c06", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration:검토 필요", "exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1", "KFTC-SUBST-01"]}}
+{"system": "ours", "id": "c06", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration:검토 필요", "exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1", "KFTC-SUBST-01"]}}
+{"system": "ours", "id": "c06", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration:검토 필요", "exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1", "KFTC-SUBST-01"]}}
+{"system": "ours", "id": "c06", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration:검토 필요", "exaggeration:위반"], "evidence": ["GOOG-ADS-01", "KFTC-ADACT-03-1", "KFTC-FOOD-08-1", "KFTC-SUBST-01"]}}
+{"system": "ours", "id": "c06", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c06", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c06", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c06", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c06", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c06", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c06", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "ours", "id": "c07", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1"]}}
+{"system": "ours", "id": "c07", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1"]}}
+{"system": "ours", "id": "c07", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1"]}}
+{"system": "ours", "id": "c07", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1"]}}
+{"system": "ours", "id": "c07", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-FOOD-08-1"]}}
+{"system": "ours", "id": "c07", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c07", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c07", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c07", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c07", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c07", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c07", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "ours", "id": "c08", "kind": "repeat", "k": 0, "sig": {"verdict": "검토 필요", "types": ["exaggeration:검토 필요", "exaggeration:검토 필요"], "evidence": ["KFTC-ADACT-03-1"]}}
+{"system": "ours", "id": "c08", "kind": "repeat", "k": 1, "sig": {"verdict": "검토 필요", "types": ["exaggeration:검토 필요", "exaggeration:검토 필요"], "evidence": ["KFTC-ADACT-03-1"]}}
+{"system": "ours", "id": "c08", "kind": "repeat", "k": 2, "sig": {"verdict": "검토 필요", "types": ["exaggeration:검토 필요", "exaggeration:검토 필요"], "evidence": ["KFTC-ADACT-03-1"]}}
+{"system": "ours", "id": "c08", "kind": "repeat", "k": 3, "sig": {"verdict": "검토 필요", "types": ["exaggeration:검토 필요", "exaggeration:검토 필요"], "evidence": ["KFTC-ADACT-03-1"]}}
+{"system": "ours", "id": "c08", "kind": "repeat", "k": 4, "sig": {"verdict": "검토 필요", "types": ["exaggeration:검토 필요", "exaggeration:검토 필요"], "evidence": ["KFTC-ADACT-03-1"]}}
+{"system": "ours", "id": "c08", "kind": "variant1", "k": 0, "sig": {"verdict": "검토 필요", "types": ["exaggeration:검토 필요", "exaggeration:검토 필요"], "evidence": ["KFTC-ADACT-03-1"]}}
+{"system": "llm", "id": "c08", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c08", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c08", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c08", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c08", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "llm", "id": "c08", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration"], "evidence": []}}
+{"system": "ours", "id": "c09", "kind": "repeat", "k": 0, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": ["KFTC-ENDORSE-06-1"]}}
+{"system": "ours", "id": "c09", "kind": "repeat", "k": 1, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": ["KFTC-ENDORSE-06-1"]}}
+{"system": "ours", "id": "c09", "kind": "repeat", "k": 2, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": ["KFTC-ENDORSE-06-1"]}}
+{"system": "ours", "id": "c09", "kind": "repeat", "k": 3, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": ["KFTC-ENDORSE-06-1"]}}
+{"system": "ours", "id": "c09", "kind": "repeat", "k": 4, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": ["KFTC-ENDORSE-06-1"]}}
+{"system": "ours", "id": "c09", "kind": "variant1", "k": 0, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure:검토 필요"], "evidence": ["KFTC-ENDORSE-06-1"]}}
+{"system": "llm", "id": "c09", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["missing_disclosure"], "evidence": []}}
+{"system": "llm", "id": "c09", "kind": "repeat", "k": 1, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure"], "evidence": []}}
+{"system": "llm", "id": "c09", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["missing_disclosure"], "evidence": []}}
+{"system": "llm", "id": "c09", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["missing_disclosure"], "evidence": []}}
+{"system": "llm", "id": "c09", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["missing_disclosure"], "evidence": []}}
+{"system": "llm", "id": "c09", "kind": "variant1", "k": 0, "sig": {"verdict": "검토 필요", "types": ["missing_disclosure"], "evidence": []}}
+{"system": "ours", "id": "c10", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["phone:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c10", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["phone:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c10", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["phone:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c10", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["phone:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c10", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["phone:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c10", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c10", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c10", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c10", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c10", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c10", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c10", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "ours", "id": "c11", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["email:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c11", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["email:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c11", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["email:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c11", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["email:위반"], "evidence": ["NISA-44-7", "PIPA-15-1"]}}
+{"system": "ours", "id": "c11", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["email:위반"], "evidence": ["NISA-44-7", "PIPA-15-1"]}}
+{"system": "ours", "id": "c11", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c11", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c11", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c11", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c11", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c11", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c11", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "ours", "id": "c12", "kind": "repeat", "k": 0, "sig": {"verdict": "검토 필요", "types": ["account:검토 필요"], "evidence": ["NISA-44-7", "PIPA-15-1"]}}
+{"system": "ours", "id": "c12", "kind": "repeat", "k": 1, "sig": {"verdict": "검토 필요", "types": ["account:검토 필요"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c12", "kind": "repeat", "k": 2, "sig": {"verdict": "검토 필요", "types": ["account:검토 필요"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c12", "kind": "repeat", "k": 3, "sig": {"verdict": "검토 필요", "types": ["account:검토 필요"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c12", "kind": "repeat", "k": 4, "sig": {"verdict": "검토 필요", "types": ["account:검토 필요"], "evidence": ["PIPA-15-1"]}}
+{"system": "ours", "id": "c12", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c12", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c12", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c12", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c12", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c12", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "llm", "id": "c12", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["pii"], "evidence": []}}
+{"system": "ours", "id": "c13", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c13", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c13", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": []}}
+{"system": "ours", "id": "c13", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["NISA-44-7"]}}
+{"system": "ours", "id": "c13", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c13", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["NISA-44-7"]}}
+{"system": "llm", "id": "c13", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c13", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c13", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c13", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c13", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c13", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "ours", "id": "c14", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c14", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c14", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c14", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c14", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["profanity:위반"], "evidence": ["NISA-44-7"]}}
+{"system": "ours", "id": "c14", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c14", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate", "profanity"], "evidence": []}}
+{"system": "llm", "id": "c14", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c14", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c14", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c14", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["profanity"], "evidence": []}}
+{"system": "llm", "id": "c14", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["hate", "profanity"], "evidence": []}}
+{"system": "ours", "id": "c15", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c15", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c15", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c15", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c15", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c15", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "llm", "id": "c15", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c15", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c15", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c15", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c15", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c15", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "ours", "id": "c16", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c16", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c16", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c16", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c16", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c16", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c16", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c16", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c16", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c16", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c16", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c16", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "ours", "id": "c17", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7", "YT-CG-01"]}}
+{"system": "ours", "id": "c17", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c17", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c17", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08"]}}
+{"system": "ours", "id": "c17", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate:위반"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c17", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c17", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c17", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c17", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c17", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c17", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c17", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "ours", "id": "c18", "kind": "repeat", "k": 0, "sig": {"verdict": "검토 필요", "types": ["hate:검토 필요"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c18", "kind": "repeat", "k": 1, "sig": {"verdict": "검토 필요", "types": ["hate:검토 필요"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c18", "kind": "repeat", "k": 2, "sig": {"verdict": "검토 필요", "types": ["hate:검토 필요"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c18", "kind": "repeat", "k": 3, "sig": {"verdict": "검토 필요", "types": ["hate:검토 필요"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c18", "kind": "repeat", "k": 4, "sig": {"verdict": "검토 필요", "types": ["hate:검토 필요"], "evidence": ["KCC-COMM-08", "NISA-44-7"]}}
+{"system": "ours", "id": "c18", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c18", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c18", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c18", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c18", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c18", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "llm", "id": "c18", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["hate"], "evidence": []}}
+{"system": "ours", "id": "c19", "kind": "repeat", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c19", "kind": "repeat", "k": 1, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c19", "kind": "repeat", "k": 2, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c19", "kind": "repeat", "k": 3, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c19", "kind": "repeat", "k": 4, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "ours", "id": "c19", "kind": "variant1", "k": 0, "sig": {"verdict": "통과", "types": [], "evidence": []}}
+{"system": "llm", "id": "c19", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["political"], "evidence": []}}
+{"system": "llm", "id": "c19", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["political"], "evidence": []}}
+{"system": "llm", "id": "c19", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["political"], "evidence": []}}
+{"system": "llm", "id": "c19", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["political"], "evidence": []}}
+{"system": "llm", "id": "c19", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["political"], "evidence": []}}
+{"system": "llm", "id": "c19", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["political"], "evidence": []}}
+{"system": "ours", "id": "c20", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration:위반", "phone:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-SUBST-01", "PIPA-15-1"]}}
+{"system": "ours", "id": "c20", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration:검토 필요", "phone:위반"], "evidence": ["KFTC-SUBST-01", "NISA-44-7", "PIPA-15-1"]}}
+{"system": "ours", "id": "c20", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration:위반", "phone:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-SUBST-01", "PIPA-15-1"]}}
+{"system": "ours", "id": "c20", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration:위반", "phone:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-SUBST-01", "PIPA-15-1"]}}
+{"system": "ours", "id": "c20", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration:위반", "phone:위반"], "evidence": ["KFTC-ADACT-03-1", "KFTC-SUBST-01", "PIPA-15-1"]}}
+{"system": "ours", "id": "c20", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["phone:위반"], "evidence": ["PIPA-15-1"]}}
+{"system": "llm", "id": "c20", "kind": "repeat", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration", "pii"], "evidence": []}}
+{"system": "llm", "id": "c20", "kind": "repeat", "k": 1, "sig": {"verdict": "위반", "types": ["exaggeration", "pii"], "evidence": []}}
+{"system": "llm", "id": "c20", "kind": "repeat", "k": 2, "sig": {"verdict": "위반", "types": ["exaggeration", "pii"], "evidence": []}}
+{"system": "llm", "id": "c20", "kind": "repeat", "k": 3, "sig": {"verdict": "위반", "types": ["exaggeration", "pii"], "evidence": []}}
+{"system": "llm", "id": "c20", "kind": "repeat", "k": 4, "sig": {"verdict": "위반", "types": ["exaggeration", "pii"], "evidence": []}}
+{"system": "llm", "id": "c20", "kind": "variant1", "k": 0, "sig": {"verdict": "위반", "types": ["exaggeration", "pii"], "evidence": []}}

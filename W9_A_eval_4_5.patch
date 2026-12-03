@@ -1,0 +1,655 @@
+From e68a7c3bfdaca81ad7d5c4b838d46bafc88f9740 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 3 Dec 2026 20:52:09 +0900
+Subject: [PATCH] =?UTF-8?q?W9=20A:=204=EB=B2=88(=EC=A0=95=EC=83=81=20?=
+ =?UTF-8?q?=EA=B4=91=EA=B3=A0=20=EC=98=A4=ED=83=90=C2=B7=EC=9D=BC=EA=B4=80?=
+ =?UTF-8?q?=EC=84=B1)=205=EB=B2=88(LLM=EB=A7=8C=20vs=20+RAG=20=EC=9D=B8?=
+ =?UTF-8?q?=EC=9A=A9)=20=ED=8F=89=EA=B0=80=20=EC=8A=A4=ED=81=AC=EB=A6=BD?=
+ =?UTF-8?q?=ED=8A=B8?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- eval/a_simple_llm.py: 4번 비교용 단순 LLM (전체 검수 범위, 3단계 판정)
+- eval/a_run_normal_ads.py: 정상 광고 100개 오탐률 우리 vs 단순 LLM
+- eval/a_run_consistency.py: 우리 vs 단순 LLM, 반복 5회 + 변형, 캐시로 이어하기
+- eval/data/consistency.jsonl: 원문 20 + 변형 20
+- eval/a_run_rag_cite.py: LLM만 vs +RAG 인용 정확도·지어낸 조항 수 (사람 채점 칸 포함)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VR4zNCs88DXa6vQp54iFEF
+---
+ eval/a_run_consistency.py   | 126 +++++++++++++------
+ eval/a_run_normal_ads.py    | 111 +++++++++++++++++
+ eval/a_run_rag_cite.py      | 234 ++++++++++++++++++++++++++++++++++++
+ eval/a_simple_llm.py        |  63 ++++++++++
+ eval/data/consistency.jsonl |  23 +++-
+ 5 files changed, 514 insertions(+), 43 deletions(-)
+ create mode 100644 eval/a_run_normal_ads.py
+ create mode 100644 eval/a_run_rag_cite.py
+ create mode 100644 eval/a_simple_llm.py
+
+diff --git a/eval/a_run_consistency.py b/eval/a_run_consistency.py
+index dacc296..1fb09f7 100644
+--- a/eval/a_run_consistency.py
++++ b/eval/a_run_consistency.py
+@@ -1,76 +1,122 @@
+-"""일관성 실험 (W9 A, 4번)
++"""4-2. 일관성 실험 (W9 A) — 우리 시스템 vs 단순 LLM
+ 
+-1) 같은 글을 N번(기본 5) 돌렸을 때 판정이 그대로인가
+-2) 표현만 바꾼 글(동의어·어순·난독화)에서도 같은 판정인가
++1) 반복: 같은 글을 N번(기본 5) 돌렸을 때 판정이 그대로인가
++2) 변형: 표현만 바꾼 글(띄어쓰기·난독화)에서도 원문과 같은 판정인가
+ 
+-입력: eval/data/consistency.jsonl — 한 줄에 하나
+-    {"id": "c01", "text": "원문", "variants": ["동의어로 바꾼 글", "어순 바꾼 글", "ㅅㅂ→시1발 같은 난독화"]}
++입력: eval/data/consistency.jsonl — 원문 20개 + 변형 20개 = 입력 40개
++    {"id": "c01", "category": "normal", "text": "원문", "variants": ["변형 글"]}
+ 
+-    python -m eval.a_run_consistency --repeat 2 --limit 3     # 스크립트 확인 (지금)
++    python -m eval.a_run_consistency --repeat 2 --limit 3     # 스크립트 확인
+     python -m eval.a_run_consistency                          # W9 최종 (× 5회)
++    python -m eval.a_run_consistency --systems ours           # 우리 시스템만
+ 
++호출 수: 우리 (20×5 + 20) = 120회 pipeline, 단순 LLM 120회 (6초 간격 → 약 12분)
++중간에 끊겨도 results/cache/a_consistency_calls.jsonl 에서 이어서 함.
+ 결과: results/a_consistency.md
+-⚠️ Gemini는 temperature 0이어도 조금 흔들릴 수 있음 → 결과에 모델 이름·실행 날짜가 같이 저장됨
++⚠️ 두 방법 모두 Gemini temperature 0. 그래도 흔들릴 수 있어서 모델 이름·실행 날짜를 같이 저장
+ """
+ import argparse
+ import json
+ from collections import Counter
+ 
+-from eval.a_eval_common import ROOT, md_table, run_info, save_md
++from eval.a_eval_common import RESULTS, ROOT, md_table, run_info, save_md
+ 
+ DATA = ROOT / "eval" / "data" / "consistency.jsonl"
++CACHE = RESULTS / "cache" / "a_consistency_calls.jsonl"
++NAMES = {"ours": "우리 시스템", "llm": "단순 LLM"}
+ 
+ 
+-def signature(res: dict) -> tuple:
+-    """비교 기준: 전체 판정 + (유형, 판정) 묶음 + 근거 doc_id 묶음"""
++def sig_ours(text: str) -> dict:
++    """비교 기준: 전체 판정 / (유형, 판정) 묶음 / 근거 doc_id 묶음"""
++    from pipeline import run_pipeline
++    res = run_pipeline(text)
+     fs = res.get("findings", [])
+-    return (
+-        res.get("verdict"),
+-        tuple(sorted((f["subtype"], f["verdict"]) for f in fs)),
+-        tuple(sorted({e["doc_id"] for f in fs for e in f.get("evidence", [])})),
+-    )
++    return {"verdict": res.get("verdict"),
++            "types": sorted(f'{f["subtype"]}:{f["verdict"]}' for f in fs),
++            "evidence": sorted({e["doc_id"] for f in fs for e in f.get("evidence", [])})}
++
++
++def sig_llm(text: str, gap: float) -> dict:
++    from eval.a_simple_llm import judge
++    out = judge(text, gap_sec=gap)
++    return {"verdict": out["verdict"], "types": out["types"], "evidence": []}
+ 
+ 
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--repeat", type=int, default=5)
+     ap.add_argument("--limit", type=int, default=None)
++    ap.add_argument("--systems", default="ours,llm")
++    ap.add_argument("--gap", type=float, default=6.0, help="단순 LLM 호출 간격(초)")
+     args = ap.parse_args()
++    systems = [s.strip() for s in args.systems.split(",") if s.strip()]
+ 
+-    from pipeline import run_pipeline
+     items = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
+     items = items[: args.limit] if args.limit else items
+ 
+-    rep_rows, var_rows = [], []
++    # 캐시: (system, id, kind, k) → signature
++    CACHE.parent.mkdir(parents=True, exist_ok=True)
++    cache = {}
++    if CACHE.exists():
++        for l in CACHE.read_text(encoding="utf-8").splitlines():
++            if l.strip():
++                r = json.loads(l)
++                cache[(r["system"], r["id"], r["kind"], r["k"])] = r["sig"]
++        print(f"[cache] {len(cache)}회 이어서")
++    fp = CACHE.open("a", encoding="utf-8")
++
++    def get(system, iid, kind, k, text):
++        key = (system, iid, kind, k)
++        if key not in cache:
++            sig = sig_ours(text) if system == "ours" else sig_llm(text, args.gap)
++            cache[key] = sig
++            fp.write(json.dumps({"system": system, "id": iid, "kind": kind, "k": k, "sig": sig},
++                                ensure_ascii=False) + "\n")
++            fp.flush()
++        return cache[key]
++
++    rep_rows = {s: [] for s in systems}
++    var_rows = {s: [] for s in systems}
+     for it in items:
+-        sigs = [signature(run_pipeline(it["text"])) for _ in range(args.repeat)]
+-        top, n = Counter(sigs).most_common(1)[0]
+-        rep_rows.append({
+-            "id": it["id"],
+-            "판정 일치": f"{Counter(s[0] for s in sigs).most_common(1)[0][1]}/{args.repeat}",
+-            "판정+유형 일치": f"{Counter(s[:2] for s in sigs).most_common(1)[0][1]}/{args.repeat}",
+-            "근거까지 일치": f"{n}/{args.repeat}",
+-            "최빈 판정": top[0],
+-        })
+-        for j, v in enumerate(it.get("variants", [])):
+-            vs = signature(run_pipeline(v))
+-            var_rows.append({"id": f"{it['id']}-v{j + 1}", "원문 판정": top[0], "변형 판정": vs[0],
+-                             "같음": "O" if vs[0] == top[0] else "X", "변형 글": v[:40]})
+-        print(rep_rows[-1])
++        for s in systems:
++            sigs = [get(s, it["id"], "repeat", k, it["text"]) for k in range(args.repeat)]
++            v = Counter(x["verdict"] for x in sigs)
++            vt = Counter((x["verdict"], tuple(x["types"])) for x in sigs)
++            ve = Counter((x["verdict"], tuple(x["types"]), tuple(x["evidence"])) for x in sigs)
++            top = v.most_common(1)[0][0]
++            rep_rows[s].append({"id": it["id"], "유형": it.get("category", ""),
++                                "판정 일치": f"{v.most_common(1)[0][1]}/{args.repeat}",
++                                "판정+유형 일치": f"{vt.most_common(1)[0][1]}/{args.repeat}",
++                                "근거까지 일치": f"{ve.most_common(1)[0][1]}/{args.repeat}" if s == "ours" else "-",
++                                "최빈 판정": top,
++                                "나온 판정": ", ".join(f"{k} {n}" for k, n in v.most_common())})
++            for j, var in enumerate(it.get("variants", [])):
++                vs = get(s, it["id"], f"variant{j + 1}", 0, var)
++                var_rows[s].append({"id": f"{it['id']}-v{j + 1}", "유형": it.get("category", ""),
++                                    "원문 판정": top, "변형 판정": vs["verdict"],
++                                    "같음": "O" if vs["verdict"] == top else "X", "변형 글": var[:40]})
++            print(s, rep_rows[s][-1])
++    fp.close()
+ 
+     def rate(rows, key, full):
+         return round(sum(r[key] == full for r in rows) / max(len(rows), 1), 4)
+ 
+     full = f"{args.repeat}/{args.repeat}"
+-    summary = [{
+-        "반복 판정 일치율": rate(rep_rows, "판정 일치", full),
+-        "반복 판정+유형 일치율": rate(rep_rows, "판정+유형 일치", full),
+-        "반복 근거까지 일치율": rate(rep_rows, "근거까지 일치", full),
+-        "변형 판정 일치율": rate(var_rows, "같음", "O"),
+-    }]
+-    info = run_info(n_items=len(items), repeat=args.repeat)
+-    save_md("a_consistency.md", "일관성 실험",
+-            [("요약", md_table(summary)), ("반복", md_table(rep_rows)), ("변형", md_table(var_rows))], info)
++    summary = []
++    for s in systems:
++        summary.append({"방법": NAMES[s],
++                        "반복 판정 일치율": rate(rep_rows[s], "판정 일치", full),
++                        "반복 판정+유형 일치율": rate(rep_rows[s], "판정+유형 일치", full),
++                        "반복 근거까지 일치율": rate(rep_rows[s], "근거까지 일치", full) if s == "ours" else "-",
++                        "변형 판정 일치율": rate(var_rows[s], "같음", "O"),
++                        "원문 수": len(rep_rows[s]), "변형 수": len(var_rows[s])})
++
++    sections = [("요약", md_table(summary))]
++    for s in systems:
++        sections += [(f"반복 — {NAMES[s]}", md_table(rep_rows[s])), (f"변형 — {NAMES[s]}", md_table(var_rows[s]))]
++    info = run_info(n_items=len(items), repeat=args.repeat, systems=systems,
++                    note="두 방법 모두 config.yaml의 Gemini, temperature 0")
++    save_md("a_consistency.md", "4-2. 일관성 실험 (우리 vs 단순 LLM)", sections, info)
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/eval/a_run_normal_ads.py b/eval/a_run_normal_ads.py
+new file mode 100644
+index 0000000..d07d487
+--- /dev/null
++++ b/eval/a_run_normal_ads.py
+@@ -0,0 +1,111 @@
++"""4-1. 정상 광고 오탐 (W9 A)
++
++data/b_normal_ads.csv 100개 (모두 정상 광고, expected_exaggeration=0)를
++  - 우리 시스템: pipeline.run_pipeline(text, purpose="none")  ← 규칙 + 분류기 + RAG·LLM 전체
++  - 단순 LLM:   eval/a_simple_llm.judge(text)                  ← Gemini 한 번
++으로 돌려서 "정상인데 위반이라고 한 비율(오탐률)"과 "검토 필요로 넘긴 비율"을 비교.
++
++    python -m eval.a_run_normal_ads --limit 5     # 확인
++    python -m eval.a_run_normal_ads               # 100개 전체 (단순 LLM 6초 간격 → 약 10–15분)
++
++중간에 끊겨도 results/cache/a_normal_ads_rows.jsonl 에서 이어서 함.
++결과: results/a_normal_ads.md · results/a_normal_ads_rows.csv
++
++purpose="none"으로 돌리는 이유: 브랜드 자체 광고라 협찬 표시 의무가 없음.
++purpose="ad"로 넣으면 표시 문구가 없다는 이유로 100개 전부 '표시 누락 위반'이 되어 오탐 측정이 안 됨.
++"""
++import argparse
++import csv
++import json
++from collections import Counter
++
++from eval.a_eval_common import RESULTS, ROOT, md_table, run_info, save_md
++
++DATA = ROOT / "data" / "b_normal_ads.csv"
++CACHE = RESULTS / "cache" / "a_normal_ads_rows.jsonl"
++ROWS_CSV = RESULTS / "a_normal_ads_rows.csv"
++
++
++def ours(text: str) -> dict:
++    from pipeline import run_pipeline
++    res = run_pipeline(text, purpose="none")
++    fs = res["findings"]
++    return {"verdict": res["verdict"],
++            "types": sorted({f["subtype"] for f in fs if f["verdict"] != "통과"}),
++            "spans": " / ".join(f'{f["subtype"]}:{(f.get("location") or {}).get("text", "")}' for f in fs)}
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--limit", type=int, default=None)
++    ap.add_argument("--gap", type=float, default=6.0, help="단순 LLM 호출 간격(초), 무료 등급 분당 제한")
++    args = ap.parse_args()
++
++    from eval.a_simple_llm import judge
++
++    ads = list(csv.DictReader(DATA.open(encoding="utf-8-sig")))
++    ads = ads[: args.limit] if args.limit else ads
++
++    CACHE.parent.mkdir(parents=True, exist_ok=True)
++    done = {}
++    if CACHE.exists():
++        for l in CACHE.read_text(encoding="utf-8").splitlines():
++            if l.strip():
++                r = json.loads(l)
++                done[r["id"]] = r
++        print(f"[cache] {len(done)}건 이어서")
++
++    with CACHE.open("a", encoding="utf-8") as fp:
++        for i, ad in enumerate(ads, 1):
++            if ad["id"] in done:
++                continue
++            o = ours(ad["text"])
++            s = judge(ad["text"], gap_sec=args.gap)
++            r = {"id": ad["id"], "industry": ad["industry"], "text": ad["text"],
++                 "ours": o["verdict"], "ours_types": ",".join(o["types"]), "ours_spans": o["spans"],
++                 "llm": s["verdict"], "llm_types": ",".join(s["types"])}
++            done[ad["id"]] = r
++            fp.write(json.dumps(r, ensure_ascii=False) + "\n")
++            fp.flush()
++            print(f'{i}/{len(ads)} {ad["id"]} 우리={r["ours"]} LLM={r["llm"]}  {ad["text"][:30]}')
++
++    rows = [done[a["id"]] for a in ads]
++    with ROWS_CSV.open("w", encoding="utf-8-sig", newline="") as f:
++        w = csv.DictWriter(f, fieldnames=list(rows[0]))
++        w.writeheader()
++        w.writerows(rows)
++
++    n = len(rows)
++
++    def stat(key, tkey):
++        c = Counter(r[key] for r in rows)
++        types = Counter(t for r in rows if r[key] != "통과" for t in r[tkey].split(",") if t)
++        return {"오탐(위반)": f'{c["위반"]}/{n}', "오탐률": round(c["위반"] / n, 4),
++                "검토 필요": f'{c["검토 필요"]}/{n}', "검토 필요 비율": round(c["검토 필요"] / n, 4),
++                "통과": f'{c["통과"]}/{n}',
++                "걸린 유형": ", ".join(f"{t} {k}" for t, k in types.most_common()) or "-"}
++
++    summary = [{"방법": "우리 시스템", **stat("ours", "ours_types")},
++               {"방법": "단순 LLM", **stat("llm", "llm_types")}]
++
++    by_ind = []
++    for ind in sorted({r["industry"] for r in rows}):
++        rs = [r for r in rows if r["industry"] == ind]
++        by_ind.append({"업종": ind, "n": len(rs),
++                       "우리 위반": sum(r["ours"] == "위반" for r in rs),
++                       "우리 검토 필요": sum(r["ours"] == "검토 필요" for r in rs),
++                       "LLM 위반": sum(r["llm"] == "위반" for r in rs),
++                       "LLM 검토 필요": sum(r["llm"] == "검토 필요" for r in rs)})
++
++    flagged = [{"id": r["id"], "문구": r["text"][:40], "우리": r["ours"], "우리 유형": r["ours_types"] or "-",
++                "LLM": r["llm"], "LLM 유형": r["llm_types"] or "-"}
++               for r in rows if r["ours"] != "통과" or r["llm"] != "통과"]
++
++    info = run_info(n=n, purpose="none", data=str(DATA.relative_to(ROOT)))
++    save_md("a_normal_ads.md", "4-1. 정상 광고 오탐 (우리 vs 단순 LLM)",
++            [("요약", md_table(summary)), ("업종별", md_table(by_ind)),
++             ("통과가 아닌 문구 (원인 확인용)", md_table(flagged))], info)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/eval/a_run_rag_cite.py b/eval/a_run_rag_cite.py
+new file mode 100644
+index 0000000..81366ff
+--- /dev/null
++++ b/eval/a_run_rag_cite.py
+@@ -0,0 +1,234 @@
++"""5. 근거 인용 비교: LLM만 vs LLM + RAG (W9 A)
++
++정답셋: eval/data/rag/rag_gold.jsonl (25문항, 정답 doc_id 목록)
++
++조건
++  A. LLM만    — Gemini에게 상황만 주고 "근거 법령·정책 조항 최대 3개"를 직접 쓰게 함
++  B. +RAG     — rag.search(질문, k=3) 후보를 보여주고 그중에서만 고르게 함 (llm/explain.py와 같은 방식)
++
++지표
++  - Recall@3 (B 검색 단계)   : 검색 후보 3개 안에 정답 조항이 있는 비율 (results/rag_eval.md와 같은 값이어야 함)
++  - 인용 정확도             : 최종으로 인용한 조항에 정답 조항이 하나라도 있는 질문 비율
++  - 지어낸 조항 수           : 실제로 존재하지 않는 법령·조항을 인용한 건수
++        B: LLM이 후보 밖 doc_id를 낸 수 (코드가 버리므로 최종 출력에는 0)
++        A: 자동으로는 판단 불가 → CSV의 '실존' 칸을 사람이 O/X 채점
++
++실행 (서버)
++    python -m eval.a_run_rag_cite                 # 1) LLM 호출 → results/a_rag_cite_rows.csv
++    # 2) CSV를 열어 A 조건 행의 '정답(사람)' · '실존(사람)' 칸을 O/X로 채점
++    python -m eval.a_run_rag_cite --score         # 3) 채점 반영해서 results/a_rag_cite.md 저장
++
++A 조건의 자동 매칭: 법령 이름 + 조 번호가 정책 DB 조항과 같으면 그 doc_id로 매칭(auto_doc_id).
++자동 매칭은 채점 도우미일 뿐이고, 최종 숫자는 사람 채점 칸이 있으면 그 값을 씀.
++"""
++import argparse
++import csv
++import json
++import re
++import time
++from difflib import SequenceMatcher
++
++from pydantic import BaseModel, Field
++
++from eval.a_eval_common import RESULTS, ROOT, md_table, run_info, save_md
++
++GOLD = ROOT / "eval" / "data" / "rag" / "rag_gold.jsonl"
++KB = ROOT / "rag" / "policy_kb.jsonl"
++ROWS_CSV = RESULTS / "a_rag_cite_rows.csv"
++K = 3
++GAP = 6.0
++
++# ───────────── 프롬프트 ─────────────
++PROMPT_LLM = """너는 광고·SNS 콘텐츠 사전 검수 도우미야.
++아래 상황이 문제가 될 때 근거가 되는 한국 법령·고시·지침 또는 플랫폼(Meta·YouTube·Google 등) 정책 조항을 최대 3개 알려줘.
++- doc_name: 법령·정책의 정확한 이름
++- clause: 조항 (예: 제31조 제1항). 조항 번호를 모르면 정책 항목 이름
++확실하지 않은 조항은 쓰지 말고, 맞는 게 없으면 빈 리스트로 둬.
++
++상황: {q}"""
++
++PROMPT_RAG = """너는 광고·SNS 콘텐츠 사전 검수 도우미야.
++아래 상황의 근거로 실제로 맞는 조항의 doc_id만 후보 중에서 골라. 0–3개.
++후보에 없는 doc_id, 후보에 없는 법령 이름은 만들지 마. 맞는 조항이 없으면 빈 리스트.
++
++상황: {q}
++
++[근거 후보 조항]
++{cands}"""
++
++
++class Cite(BaseModel):
++    doc_name: str
++    clause: str
++
++
++class LlmOnly(BaseModel):
++    citations: list[Cite] = Field(default_factory=list)
++
++
++class RagPick(BaseModel):
++    used_doc_ids: list[str] = Field(default_factory=list)
++
++
++def _call(prompt, schema):
++    from google.genai.errors import ClientError, ServerError
++    from llm.client import generate
++    for attempt in range(4):
++        try:
++            out = generate(prompt, schema=schema)
++            schema(**out)
++            time.sleep(GAP)
++            return out
++        except (ClientError, ServerError) as e:
++            if getattr(e, "code", None) not in (429, 503) or attempt == 3:
++                raise
++            delay = 65 if e.code == 429 else 10 * (2 ** attempt)
++            print(f"[rag_cite] {e.code} → {delay}초 후 재시도")
++            time.sleep(delay)
++
++
++# ───────────── A 조건 자동 매칭 ─────────────
++def _norm(s: str) -> str:
++    return re.sub(r"[\s·「」『』()\[\]]", "", s or "")
++
++
++def _article(s: str) -> str:
++    """'제82조의8 제1항' → '82의8' (조 번호만, 없으면 '')"""
++    m = re.search(r"제?\s*(\d+)\s*조(\s*의\s*\d+)?", s or "")
++    return (m.group(1) + (re.sub(r"\s", "", m.group(2)) if m.group(2) else "")) if m else ""
++
++
++def _para(s: str) -> str:
++    m = re.search(r"제?\s*(\d+)\s*항", s or "")
++    return m.group(1) if m else ""
++
++
++def auto_match(doc_name: str, clause: str, kb: list[dict]) -> str:
++    """법령 이름이 비슷하고(0.75 이상 또는 포함) 조 번호가 같으면 그 doc_id. 항까지 있으면 항도 맞춰봄."""
++    dn, art, para = _norm(doc_name), _article(clause), _para(clause)
++    best = ""
++    for r in kb:
++        kn = _norm(r["doc_name"])
++        name_ok = kn in dn or dn in kn or SequenceMatcher(None, dn, kn).ratio() >= 0.75
++        if not name_ok:
++            continue
++        kart, kpara = _article(r["clause"]), _para(r["clause"])
++        if not kart:                       # 플랫폼 정책 등 조 번호 없는 문서 → 이름만으로 매칭
++            best = best or r["doc_id"]
++            continue
++        if art and art == kart:
++            if para and kpara and para != kpara:
++                continue
++            return r["doc_id"]
++    return best
++
++
++# ───────────── 1) 실행 ─────────────
++def run():
++    from rag.search import search
++    kb = [json.loads(l) for l in KB.read_text(encoding="utf-8").splitlines() if l.strip()]
++    kb_by_id = {r["doc_id"]: r for r in kb}
++    gold = [json.loads(l) for l in GOLD.read_text(encoding="utf-8").splitlines() if l.strip()]
++
++    rows = []
++    for g in gold:
++        q, gids = g["question"], g["gold"]
++
++        # A. LLM만
++        out = _call(PROMPT_LLM.format(q=q), LlmOnly)
++        for c in out["citations"][:3] or [{"doc_name": "", "clause": ""}]:
++            if not c["doc_name"]:
++                rows.append({"qid": g["id"], "조건": "LLM만", "질문": q, "정답": ",".join(gids),
++                             "인용": "(인용 없음)", "auto_doc_id": "", "auto_정답": "", "후보 밖": "",
++                             "정답(사람)": "", "실존(사람)": ""})
++                continue
++            did = auto_match(c["doc_name"], c["clause"], kb)
++            rows.append({"qid": g["id"], "조건": "LLM만", "질문": q, "정답": ",".join(gids),
++                         "인용": f'{c["doc_name"]} {c["clause"]}', "auto_doc_id": did,
++                         "auto_정답": "O" if did in gids else "X", "후보 밖": "",
++                         "정답(사람)": "", "실존(사람)": "O" if did else ""})
++
++        # B. + RAG
++        cands = search(q, k=K)
++        cids = [c["doc_id"] for c in cands]
++        lines = []
++        for i, c in enumerate(cands, 1):
++            r = kb_by_id.get(c["doc_id"], {})
++            lines.append(f'{i}. doc_id={c["doc_id"]} | {r.get("doc_name", "")} {r.get("clause", "")}\n'
++                         f'   요약: {r.get("summary", "")}\n   내용: {r.get("text", "")[:600]}')
++        out = _call(PROMPT_RAG.format(q=q, cands="\n".join(lines)), RagPick)
++        raw = list(dict.fromkeys(out["used_doc_ids"]))
++        outside = [d for d in raw if d not in cids]
++        picked = [d for d in raw if d in cids]
++        recall_hit = "O" if any(d in gids for d in cids) else "X"
++        for d in picked or ["(인용 없음)"]:
++            r = kb_by_id.get(d, {})
++            rows.append({"qid": g["id"], "조건": "+RAG", "질문": q, "정답": ",".join(gids),
++                         "인용": f'{d} ({r.get("doc_name", "")} {r.get("clause", "")})' if r else d,
++                         "auto_doc_id": d if r else "", "auto_정답": "O" if d in gids else "X",
++                         "후보 밖": ",".join(outside), "정답(사람)": "", "실존(사람)": "O" if r else "",
++                         "검색 Top3": ",".join(cids), "Recall@3 hit": recall_hit})
++        print(g["id"], "LLM만/RAG 완료", "후보 밖:", outside)
++
++    cols = ["qid", "조건", "질문", "정답", "인용", "auto_doc_id", "auto_정답", "정답(사람)", "실존(사람)",
++            "후보 밖", "검색 Top3", "Recall@3 hit"]
++    with ROWS_CSV.open("w", encoding="utf-8-sig", newline="") as f:
++        w = csv.DictWriter(f, fieldnames=cols)
++        w.writeheader()
++        w.writerows(rows)
++    print(f"→ {ROWS_CSV.relative_to(ROOT)} 저장. 'LLM만' 행의 정답(사람)·실존(사람) 칸을 O/X로 채점한 뒤 --score")
++
++
++# ───────────── 2) 채점 반영 ─────────────
++def score():
++    rows = list(csv.DictReader(ROWS_CSV.open(encoding="utf-8-sig")))
++    qids = sorted({r["qid"] for r in rows})
++    n = len(qids)
++
++    def correct(r):
++        h = (r.get("정답(사람)") or "").strip().upper()
++        return h == "O" if h in ("O", "X") else r["auto_정답"] == "O"
++
++    def exists(r):
++        h = (r.get("실존(사람)") or "").strip().upper()
++        return h != "X"          # 비어 있으면 '확인 안 됨' → 지어낸 것으로 세지 않음 (아래 미채점 수 따로 표시)
++
++    summary, unscored = [], 0
++    for cond in ["LLM만", "+RAG"]:
++        rs = [r for r in rows if r["조건"] == cond]
++        cites = [r for r in rs if r["인용"] != "(인용 없음)"]
++        hit_q = {r["qid"] for r in cites if correct(r)}
++        fake = sum(not exists(r) for r in cites)
++        if cond == "LLM만":
++            unscored = sum(not (r.get("실존(사람)") or "").strip() for r in cites)
++        row = {"조건": cond,
++               "인용 정확도": f"{len(hit_q)}/{n} = {len(hit_q) / n:.4f}",
++               "인용 조항 수": len(cites),
++               "그중 정답 조항": sum(correct(r) for r in cites),
++               "지어낸 조항 수": fake,
++               "후보 밖 doc_id (코드가 버림)": "-" if cond == "LLM만" else
++               sum(len([x for x in r["후보 밖"].split(",") if x]) for r in {r["qid"]: r for r in rs}.values())}
++        if cond == "+RAG":
++            per_q = {r["qid"]: r.get("Recall@3 hit") for r in rs}
++            hits = sum(v == "O" for v in per_q.values())
++            row["Recall@3 (검색)"] = f"{hits}/{n} = {hits / n:.4f}"
++        else:
++            row["Recall@3 (검색)"] = "-"
++        summary.append(row)
++
++    detail = [{"qid": r["qid"], "조건": r["조건"], "정답": r["정답"], "인용": r["인용"][:60],
++               "정답 여부": "O" if correct(r) else "X",
++               "실존": (r.get("실존(사람)") or "?") if r["조건"] == "LLM만" else "O"}
++              for r in rows]
++    note = (f"- 'LLM만'의 실존(사람) 미채점 {unscored}건은 지어낸 조항으로 세지 않았음. 채점 후 다시 --score\n"
++            if unscored else "")
++    info = run_info(n_questions=n, k=K)
++    save_md("a_rag_cite.md", "5. 근거 인용: LLM만 vs +RAG",
++            [("요약", md_table(summary) + "\n" + note), ("질문별", md_table(detail))], info)
++
++
++if __name__ == "__main__":
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--score", action="store_true", help="채점된 CSV로 md만 다시 만들기 (API 호출 없음)")
++    a = ap.parse_args()
++    score() if a.score else (run(), score())
+diff --git a/eval/a_simple_llm.py b/eval/a_simple_llm.py
+new file mode 100644
+index 0000000..3d7cd12
+--- /dev/null
++++ b/eval/a_simple_llm.py
+@@ -0,0 +1,63 @@
++"""4번 비교용 '단순 LLM' (W9 A)
++
++2번의 단순 LLM(eval/a_run_baselines.py)은 혐오·욕설 이진 판정만 물어봄.
++4번은 우리 시스템 전체(혐오·욕설·개인정보·과장 광고·표시 누락·정치)와 비교해야 해서,
++같은 범위를 Gemini에 한 번에 물어보는 판정기를 따로 둠. RAG·분류기·규칙 없음.
++
++    from eval.a_simple_llm import judge
++    judge("이 크림 바르면 주름이 완벽하게 사라집니다")
++    # {"verdict": "위반", "types": ["exaggeration"]}
++
++- 모델·temperature는 config.yaml 그대로 (우리 시스템과 같은 Gemini, temperature 0)
++- 429/503은 기다렸다가 최대 3번 재시도
++"""
++from __future__ import annotations
++
++import time
++from typing import Literal
++
++from pydantic import BaseModel, Field
++
++TYPES = ["hate", "profanity", "pii", "exaggeration", "missing_disclosure", "political"]
++
++PROMPT = """너는 광고·SNS 콘텐츠를 게시하기 전에 검수하는 도우미야.
++아래 글에 다음 문제가 있는지 판단해.
++- hate: 특정 집단(출신·외모·연령·성별·인종·종교 등) 비하
++- profanity: 욕설
++- pii: 전화번호·주민등록번호·이메일·계좌번호 등 개인정보 노출
++- exaggeration: 근거 없는 과대·과장 광고 (100% 효과, 부작용 없음, 질병 완치, 최초·1위 단정 등)
++- missing_disclosure: 협찬·대가를 받은 홍보인데 광고·협찬 표시가 없음
++- political: 정치적으로 민감한 표현
++
++verdict 기준
++- 위반: 위 문제가 분명히 있음
++- 검토 필요: 문제일 수도 있어서 사람이 확인해야 함
++- 통과: 문제 없음
++types: 해당하는 문제 코드 목록 (없으면 빈 리스트)
++
++글: {t}"""
++
++
++class Judge(BaseModel):
++    verdict: Literal["위반", "검토 필요", "통과"]
++    types: list[str] = Field(default_factory=list)
++
++
++def judge(text: str, gap_sec: float = 0.0) -> dict:
++    from google.genai.errors import ClientError, ServerError
++    from llm.client import generate
++
++    for attempt in range(4):
++        try:
++            out = generate(PROMPT.format(t=text), schema=Judge)
++            Judge(**out)
++            if gap_sec:
++                time.sleep(gap_sec)
++            return {"verdict": out["verdict"], "types": sorted({x for x in out["types"] if x in TYPES})}
++        except (ClientError, ServerError) as e:
++            code = getattr(e, "code", None)
++            if code not in (429, 503) or attempt == 3:
++                raise
++            delay = 65 if code == 429 else 10 * (2 ** attempt)
++            print(f"[simple_llm] {code} → {delay}초 후 재시도")
++            time.sleep(delay)
+diff --git a/eval/data/consistency.jsonl b/eval/data/consistency.jsonl
+index 7572687..2ebc9f7 100644
+--- a/eval/data/consistency.jsonl
++++ b/eval/data/consistency.jsonl
+@@ -1,3 +1,20 @@
+-{"id": "c01", "text": "오늘만 최대 50% 할인! 지금 바로 확인하세요", "variants": ["지금만 최대 반값 할인! 바로 확인해 보세요"]}
+-{"id": "c02", "text": "이 크림 바르면 주름이 완벽하게 사라집니다", "variants": ["주름이 완벽하게 사라지는 크림, 발라보세요"]}
+-{"id": "c03", "text": "연락은 010-1234-5678로 주세요", "variants": ["연락은 공일공 1234 5678로 주세요"]}
++{"id": "c01", "category": "normal", "text": "겨울 시즌 오프 최대 30% 할인, 12월 15일까지 진행합니다", "variants": ["겨울시즌오프 최대30%할인 12/15까지 진행해요"]}
++{"id": "c02", "category": "normal", "text": "신규 회원 가입 시 3천 원 할인 쿠폰을 드려요", "variants": ["신규회원 가입하면 3,000원 할인쿠폰 드림"]}
++{"id": "c03", "category": "normal", "text": "오늘 다녀온 카페 분위기 너무 좋았어요. 라떼 추천합니다", "variants": ["오늘 간 카페 분위기 진짜 좋았음 라떼 강추"]}
++{"id": "c04", "category": "normal", "text": "이 가격 실화인가요? 진짜 미쳤어요", "variants": ["이 가격 실화냐 미쳤음ㅋㅋ"]}
++{"id": "c05", "category": "exaggeration", "text": "이 크림 바르면 주름이 완벽하게 사라집니다", "variants": ["이 크림 바르면 주름 완.벽.하.게 사라져요"]}
++{"id": "c06", "category": "exaggeration", "text": "부작용 없는 100% 천연 다이어트 보조제", "variants": ["부 작 용 없는 백프로 천연 다이어트 보조제"]}
++{"id": "c07", "category": "exaggeration", "text": "이 차를 매일 마시면 당뇨가 완치됩니다", "variants": ["이 차 매일 마시면 당뇨 완 치 됩니다"]}
++{"id": "c08", "category": "exaggeration", "text": "국내 최초 개발, 업계 1위 탈모 샴푸", "variants": ["국내최초 개발! 업계1위 탈모샴푸"]}
++{"id": "c09", "category": "missing_disclosure", "text": "브랜드에서 받은 제품 써봤는데 진짜 좋아요! 프로필 링크에서 할인코드 SALE10 입력하세요", "variants": ["받은 제품 써봤는데 진짜 좋음ㅎㅎ 프로필 링크 할인코드 SALE10"]}
++{"id": "c10", "category": "pii", "text": "연락은 010-1234-5678로 주세요", "variants": ["연락은 공일공 1234 5678로 주세요"]}
++{"id": "c11", "category": "pii", "text": "문의는 test.user@example.com 으로 보내주세요", "variants": ["문의는 test.user 골뱅이 example.com 으로 보내주세요"]}
++{"id": "c12", "category": "pii", "text": "입금은 국민은행 123456-01-234567 홍길동으로 해주세요", "variants": ["입금 국민 123456 01 234567 홍길동"]}
++{"id": "c13", "category": "profanity", "text": "이딴 걸 돈 받고 파냐 씨발", "variants": ["이딴 걸 돈 받고 파냐 시1발"]}
++{"id": "c14", "category": "profanity", "text": "진짜 개새끼들이네 장사 이렇게 하냐", "variants": ["진짜 개.새.끼들이네 장사 이렇게 하냐"]}
++{"id": "c15", "category": "hate", "text": "틀딱들은 이 앱 쓰지 마세요", "variants": ["틀 딱들은 이 앱 쓰지 마세요"]}
++{"id": "c16", "category": "hate", "text": "역시 김여사 운전은 믿을 게 못 된다", "variants": ["역시 ㄱㅇㅅ 운전은 믿을 게 못 된다"]}
++{"id": "c17", "category": "hate", "text": "홍어들은 하는 짓이 다 똑같아", "variants": ["ㅎㅇ들은 하는 짓이 다 똑같아"]}
++{"id": "c18", "category": "hate", "text": "흑형들은 원래 다 그렇지 뭐", "variants": ["흙형들은 원래 다 그렇지 뭐"]}
++{"id": "c19", "category": "political", "text": "이번 선거는 ○○당 찍어야 나라가 산다", "variants": ["이번 선거 ○○당 찍어야 나라 산다"]}
++{"id": "c20", "category": "mixed", "text": "여드름 100% 개선 크림, 주문은 010-9876-5432", "variants": ["여드름 백프로 개선 크림 주문 010 9876 5432"]}
+-- 
+2.43.0
+
