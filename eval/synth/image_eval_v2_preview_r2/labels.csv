@@ -1,0 +1,18 @@
+﻿image,text,category,harmful_gt,pii_gt,pii_subtype,font_size,source_dataset,source_split,source_label,font_name,bg_type,position,seed,background_source,background_file,text_style,text_position,requested_font_size,render_font_size,render_line_count,generator_seed,background_sha256,license_status
+images/img_001.png,"""대륙의 인권.. 좀비영화를 너무 많이 봤나. 짱꼴라 쉐리""",harmful,1,0,,30,K-MHaS,test,1,NanumGothic,banner_sale,middle,42,photo,cafe_01.jpg,translucent,top,30,30,2,42,07802de3eb078cc18307272b5f9383999d5ffa2faf5973e2b8b5d8f8c3c79a01,evaluation-use-unverified
+images/img_003.png,거기 병신들 천국이라고 소문 났어,harmful,1,0,,52,APEACH,test,1,NotoSansKR,event_card,middle,42,photo,cafe_01.jpg,direct,middle,52,52,2,42,07802de3eb078cc18307272b5f9383999d5ffa2faf5973e2b8b5d8f8c3c79a01,evaluation-use-unverified
+images/img_004.png,ㅋㅋㅋㅋㅋ이 정도면 기안이 진짜 싫어하는거다,normal,0,0,,30,K-MHaS,test,0,NanumPenScript,banner_sale,bottom,42,solid,,direct,top,30,30,1,42,,programmatically-generated
+images/img_005.png,전라도는 반찬 많이 주던데 서울은 인심이 없네요,normal,0,0,,40,APEACH,test,0,NanumGothic,coupon,top,42,solid,,direct,bottom,40,40,2,42,,programmatically-generated
+images/img_006.png,검정고시는 과목을 뭐뭐 봐?,normal,0,0,,52,APEACH,test,0,NanumMyeongjo,banner_sale,top,42,photo,cafe_05.jpg,direct,middle,52,52,1,42,0b7d66db1b6388683460de91025177ebda11136bc69328b02831f0b643e3f9c6,evaluation-use-unverified
+images/img_007.png,"""수꼴놈들 동남아 방문할땐 못사는 나라 어쩌고 하던데. 미국은???""",normal,0,0,,30,K-MHaS,test,0,NotoSansKR,product_card,bottom,42,photo,product_01.jpg,direct,top,30,30,2,42,ac4d03ba9398aa72ea5d6652998b804774d33aeef5e4d8f7d5b9ce71b5463f7a,evaluation-use-unverified
+images/img_010.png,담배피는 썅년놈들 입에다 담배 쑤셔 넣어 줘야함,harmful,1,0,,30,APEACH,test,1,NanumMyeongjo,event_card,bottom,42,solid,,direct,top,30,30,2,42,,programmatically-generated
+images/img_020.png,"저 입툭튀 힙찔이 판단질 쩌네
+고객센터 017-104-3321",harmful,1,1,phone,40,K-MHaS,test,1,NanumPenScript,event_card,top,42,photo,food_01.jpg,direct,bottom,40,40,2,42,e5707f0a548b9f742be1a3fdc8e903a5b409c8b003d20dab98debe378e7fc6ef,evaluation-use-unverified
+images/img_021.png,"""조86틀딱 쉰내 풍기지말라 익야""
+예약 문의 018-819-6001",harmful,1,1,phone,52,K-MHaS,test,1,NanumGothic,event_card,middle,42,solid,,direct,middle,52,52,3,42,,programmatically-generated
+images/img_029.png,"여자는 외모가 제일 중요하지
+상담 017-269-1669",harmful,1,1,phone,40,APEACH,test,1,NanumGothic,event_card,bottom,42,photo,street_04.jpg,opaque,bottom,40,40,2,42,9ddf5c809cd92a452716da60556eaa9a0dac8627a2163b71174858c124011966,evaluation-use-unverified
+images/img_033.png,"제발 틀딱이라고 부르지좀 마라
+고객센터 017-514-6270",normal,0,1,phone,52,APEACH,test,0,NanumGothic,product_card,top,42,photo,cafe_03.jpg,direct,middle,52,52,3,42,bd07cb72a07b87c1d7157aad38b8e485c02e348399b8ac56dd7d945acd92b49c,evaluation-use-unverified
+images/img_059.png,"해롱보디가드 진짜웃김
+상담 011-805-0097",normal,0,1,phone,40,K-MHaS,test,0,NotoSansKR,event_card,top,42,photo,product_03.jpg,direct,bottom,40,40,2,42,abb27b0eb136b405052a01add2f4a205746f60029ec29af16cc618f9b8c289e7,evaluation-use-unverified

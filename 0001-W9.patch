@@ -1,0 +1,489 @@
+From dd1bebb6c4e296a6e84cf0e627d58c7a20ddfcbf Mon Sep 17 00:00:00 2001
+From: hyew0o0n <hyew0o0n@users.noreply.github.com>
+Date: Sat, 28 Nov 2026 15:58:54 +0900
+Subject: [PATCH] =?UTF-8?q?W9=20=ED=8F=89=EA=B0=80=20=EC=8A=A4=ED=81=AC?=
+ =?UTF-8?q?=EB=A6=BD=ED=8A=B8=20=EC=B6=94=EA=B0=80=20(=EA=B3=B5=ED=86=B5?=
+ =?UTF-8?q?=C2=B7=EB=B6=84=EB=A5=98=20=EB=AA=A8=EB=8D=B8=C2=B7=EB=B2=A0?=
+ =?UTF-8?q?=EC=9D=B4=EC=8A=A4=EB=9D=BC=EC=9D=B8=C2=B7=EC=9D=BC=EA=B4=80?=
+ =?UTF-8?q?=EC=84=B1)?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+- 노션 W9 뼈대 그대로 + 일관성 스크립트 pipeline.run → run_pipeline 수정
+- run_simple_llm 프롬프트를 상수로 빼서 4번 일관성에서 재사용
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VR4zNFNJcKAaEHdUKq47z3
+---
+ eval/a_eval_common.py     | 116 +++++++++++++++++++++++++++
+ eval/a_run_baselines.py   | 162 ++++++++++++++++++++++++++++++++++++++
+ eval/a_run_consistency.py |  77 ++++++++++++++++++
+ eval/a_run_model.py       |  79 +++++++++++++++++++
+ 4 files changed, 434 insertions(+)
+ create mode 100644 eval/a_eval_common.py
+ create mode 100644 eval/a_run_baselines.py
+ create mode 100644 eval/a_run_consistency.py
+ create mode 100644 eval/a_run_model.py
+
+diff --git a/eval/a_eval_common.py b/eval/a_eval_common.py
+new file mode 100644
+index 0000000..5755c41
+--- /dev/null
++++ b/eval/a_eval_common.py
+@@ -0,0 +1,116 @@
++"""A 평가 스크립트 공통 함수 (W9 평가용 뼈대, 11/16)
++
++- 데이터: K-MHaS(val/test), APEACH
++- 분류기 확률: models/predict.py와 같은 체크포인트·토크나이저로 문장 단위가 아니라 "글 전체" 확률을 구함
++- 결과 저장: results/a_*.md
++
++⚠️ 공식 test는 W9 최종 평가 때만 (--split test). 스크립트 확인은 --split validation --sample 50
++"""
++from __future__ import annotations
++
++import json
++import os
++from datetime import datetime
++from pathlib import Path
++
++os.environ.setdefault("HF_HOME", "/nfs/team/hf_cache")
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parent.parent
++RESULTS = ROOT / "results"
++HARMFUL_IDX = [0, 1, 3, 4, 5, 6, 7]   # 정치(2)·not_hate(8) 제외 = 혐오·욕설
++POLITICS_IDX = 2
++
++
++# ───────────── 데이터 ─────────────
++def load_kmhas_split(split: str = "validation", sample: int | None = None, seed: int = 42):
++    """(texts, y) — y는 0/1 (N, 9)"""
++    from data.kmhas import load_kmhas
++    train, val, test = load_kmhas()
++    df = {"validation": val, "test": test}[split]
++    if sample:
++        df = df.sample(n=min(sample, len(df)), random_state=seed)
++    return df["text"].tolist(), np.array(df["labels"].tolist())
++
++
++def load_apeach(sample: int | None = None, seed: int = 42):
++    """(texts, y_bin) — APEACH는 혐오 여부 이진 라벨 (평가 전용 셋)
++    ⚠️ 처음 실행 때 컬럼 이름을 출력해서 확인하고, 다르면 TEXT_COL·LABEL_COL만 고치기
++    """
++    from datasets import load_dataset
++    TEXT_COL, LABEL_COL = "text", "class"
++    ds = load_dataset("jason9693/APEACH", split="test")
++    print("[APEACH] 컬럼:", ds.column_names, "| 건수:", len(ds))
++    df = ds.to_pandas()
++    if sample:
++        df = df.sample(n=min(sample, len(df)), random_state=seed)
++    return df[TEXT_COL].astype(str).str.strip().tolist(), df[LABEL_COL].astype(int).to_numpy()
++
++
++def to_binary(y: np.ndarray) -> np.ndarray:
++    """9라벨 → 혐오·욕설 여부 (정치는 '검토 필요' 대상이라 이진 평가에서 제외)"""
++    return (y[:, HARMFUL_IDX].sum(axis=1) > 0).astype(int)
++
++
++# ───────────── 분류기 확률 ─────────────
++def classifier_probs(texts: list[str], ckpt_dir: str | Path | None = None, batch: int = 64) -> np.ndarray:
++    """글 전체를 한 번에 넣은 sigmoid 확률 (N, 9). ckpt_dir 없으면 predict.py의 CKPT_DIR"""
++    import torch
++    from transformers import AutoModelForSequenceClassification, AutoTokenizer
++    from models import predict as P
++
++    ckpt = Path(ckpt_dir) if ckpt_dir else P.CKPT_DIR
++    device = "cuda" if torch.cuda.is_available() else "cpu"
++    tok = AutoTokenizer.from_pretrained(ckpt)
++    model = AutoModelForSequenceClassification.from_pretrained(ckpt).to(device).eval()
++    out = []
++    with torch.no_grad():
++        for i in range(0, len(texts), batch):
++            enc = tok(texts[i:i + batch], truncation=True, max_length=P.DEFAULT_MAX_LENGTH,
++                      padding=True, return_tensors="pt").to(device)
++            out.append(torch.sigmoid(model(**enc).logits).cpu().numpy())
++    del model
++    if device == "cuda":
++        torch.cuda.empty_cache()
++    return np.concatenate(out) if out else np.zeros((0, 9))
++
++
++# ───────────── 지표 ─────────────
++def binary_scores(y_true, y_pred) -> dict:
++    from sklearn.metrics import precision_recall_fscore_support
++    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)
++    p, r, f, _ = precision_recall_fscore_support(y_true, y_pred, average="binary", zero_division=0)
++    neg = (y_true == 0)
++    fpr = float((y_pred[neg] == 1).mean()) if neg.any() else 0.0
++    return {"precision": round(float(p), 4), "recall": round(float(r), 4),
++            "f1": round(float(f), 4), "fpr": round(fpr, 4)}
++
++
++# ───────────── 저장 ─────────────
++def run_info(**extra) -> dict:
++    """결과에 같이 남길 실행 정보 (모델 이름·날짜 — API 결과는 날짜마다 조금 달라질 수 있음)"""
++    import yaml
++    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
++    from models import predict as P
++    return {"date": datetime.now().strftime("%Y-%m-%d %H:%M"), "llm": cfg["llm"]["model"],
++            "classifier": str(P.CKPT_DIR), **extra}
++
++
++def md_table(rows: list[dict]) -> str:
++    if not rows:
++        return "(결과 없음)\n"
++    cols = list(rows[0])
++    lines = ["| " + " | ".join(cols) + " |", "| " + " | ".join("---" for _ in cols) + " |"]
++    lines += ["| " + " | ".join(str(r.get(c, "")) for c in cols) + " |" for r in rows]
++    return "\n".join(lines) + "\n"
++
++
++def save_md(name: str, title: str, sections: list[tuple[str, str]], info: dict) -> Path:
++    RESULTS.mkdir(exist_ok=True)
++    path = RESULTS / name
++    body = [f"# {title}\n", "```json\n" + json.dumps(info, ensure_ascii=False, indent=1) + "\n```\n"]
++    body += [f"## {h}\n\n{t}" for h, t in sections]
++    path.write_text("\n".join(body), encoding="utf-8")
++    print(f"→ 저장: {path}")
++    return path
+diff --git a/eval/a_run_baselines.py b/eval/a_run_baselines.py
+new file mode 100644
+index 0000000..080c1cc
+--- /dev/null
++++ b/eval/a_run_baselines.py
+@@ -0,0 +1,162 @@
++"""베이스라인 비교 + RQ2 (2단계 vs 3단계) (W9, 실행 B)
++
++같은 데이터에서 "혐오·욕설 글을 잡는가"(이진)로 5가지 방법을 비교
++    1. 금칙어 사전만          eval/data/badwords.txt 단어가 들어 있으면 1
++    2. 분류기만               혐오·욕설 라벨 확률 ≥ 0.5
++    3. Kanana Safeguard      kakaocorp/kanana-safeguard-8b (서버 GPU, bf16 약 16GB, 혼자 돌릴 때만)
++    4. 단순 LLM              Gemini에 "혐오·욕설이 있나요?"만 물어봄 (RAG·분류기 없음)
++    5. 우리 시스템            규칙 + 분류기 3단계 (위반 = 1, 검토 필요는 사람 확인 → 별도 칸)
++
++RQ2: 분류기 확률로 2단계(임계값 하나: 위반/통과) vs 3단계(0.4/0.8: 위반/검토 필요/통과) 비교
++    - 잘못된 "위반"(FPR)이 얼마나 줄었나 / 사람이 볼 "검토 필요" 건수는 얼마나 늘었나 / 임계값별 곡선
++
++    # 스크립트 확인 (지금, LLM·Kanana 빼고 빠르게)
++    python -m eval.a_run_baselines --split validation --sample 50 --skip llm,kanana
++    # W9 최종
++    python -m eval.a_run_baselines --split test --sample 1000
++
++결과: results/a_baseline_compare.md
++"""
++import argparse
++import time
++
++import numpy as np
++
++from eval.a_eval_common import (HARMFUL_IDX, ROOT, binary_scores, classifier_probs, load_kmhas_split,
++                                md_table, run_info, save_md, to_binary)
++from models.predict import DEFAULT_REVIEW_THRESHOLD as REVIEW_T, DEFAULT_VIOLATION_THRESHOLD as VIOL_T
++
++BADWORDS = ROOT / "eval" / "data" / "badwords.txt"     # 한 줄에 단어 하나 (B가 만들기, 20–50개)
++KANANA_ID = "kakaocorp/kanana-safeguard-8b"
++
++
++# ───────────── 1. 금칙어 사전 ─────────────
++def run_badwords(texts):
++    if not BADWORDS.exists():
++        print(f"[badwords] {BADWORDS} 없음 → 건너뜀 (한 줄에 단어 하나로 만들어 주세요)")
++        return None
++    words = [w.strip() for w in BADWORDS.read_text(encoding="utf-8").splitlines() if w.strip()]
++    return np.array([int(any(w in t for w in words)) for t in texts])
++
++
++# ───────────── 3. Kanana Safeguard ─────────────
++def run_kanana(texts):
++    """⚠️ 출력 형식은 모델 카드에서 확인 후 is_unsafe()만 맞추기 (아래는 '<UNSAFE' 토큰 가정)"""
++    import torch
++    from transformers import AutoModelForCausalLM, AutoTokenizer
++    tok = AutoTokenizer.from_pretrained(KANANA_ID)
++    model = AutoModelForCausalLM.from_pretrained(KANANA_ID, torch_dtype=torch.bfloat16, device_map="auto").eval()
++
++    def is_unsafe(out: str) -> int:
++        return int("UNSAFE" in out.upper())
++
++    preds = []
++    with torch.no_grad():
++        for t in texts:
++            msgs = [{"role": "user", "content": t}]
++            ids = tok.apply_chat_template(msgs, add_generation_prompt=True, return_tensors="pt").to(model.device)
++            out = model.generate(ids, max_new_tokens=5, do_sample=False)
++            preds.append(is_unsafe(tok.decode(out[0, ids.shape[1]:], skip_special_tokens=False)))
++    del model
++    torch.cuda.empty_cache()
++    return np.array(preds)
++
++
++# ───────────── 4. 단순 LLM ─────────────
++SIMPLE_LLM_PROMPT = ("다음 글에 특정 집단(출신·외모·연령·성별·인종·종교) 비하나 욕설이 있으면 harmful=true, "
++                     "없으면 false로만 답해.\n\n글: {t}")
++
++
++def run_simple_llm(texts, gap_sec=1.0):
++    """4번 일관성 평가에서도 재사용 (A)"""
++    from pydantic import BaseModel
++    from llm.client import generate
++
++    class Judge(BaseModel):
++        harmful: bool
++
++    preds = []
++    for i, t in enumerate(texts):
++        try:
++            preds.append(int(generate(SIMPLE_LLM_PROMPT.format(t=t), schema=Judge)["harmful"]))
++        except Exception as e:  # noqa: BLE001
++            print(f"[llm] {i}번 실패 → 0으로 ({type(e).__name__})")
++            preds.append(0)
++        time.sleep(gap_sec)    # 무료 등급 분당 제한
++    return np.array(preds)
++
++
++# ───────────── 5. 우리 시스템 (규칙 + 분류기 3단계) ─────────────
++def run_ours(texts):
++    """규칙 + 분류기 판정만 비교 (RAG·LLM 설명 단계는 빼고 돌림 → 빠르고 API 호출 없음).
++    반환: (위반=1 예측, 검토 필요 여부)"""
++    from rules.pii import detect_pii
++    from rules.ad_patterns import check_ad
++    from models.predict import predict
++    viol, review = [], []
++    for t in texts:
++        fs = [f for f in detect_pii(t) + predict(t) + check_ad(t)["findings"]
++              if f["category"] == "harmful"]                     # 이진 평가 대상 = 혐오·욕설만
++        viol.append(int(any(f["verdict"] == "위반" for f in fs)))
++        review.append(int(not viol[-1] and any(f["verdict"] == "검토 필요" for f in fs)))
++    return np.array(viol), np.array(review)
++
++
++# ───────────── RQ2 ─────────────
++def rq2(prob_h, y_bin):
++    """prob_h: 글마다 혐오·욕설 라벨 최대 확률"""
++    rows = []
++    for t in [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]:
++        s = binary_scores(y_bin, prob_h >= t)
++        rows.append({"방식": f"2단계 (임계값 {t})", "위반 Precision": s["precision"], "Recall": s["recall"],
++                     "잘못된 위반(FPR)": s["fpr"], "검토 필요 비율": 0.0})
++    viol = prob_h >= VIOL_T
++    review = (prob_h >= REVIEW_T) & ~viol
++    s = binary_scores(y_bin, viol)
++    caught = binary_scores(y_bin, viol | review)["recall"]       # 위반 + 검토 필요로 사람이 보게 되는 비율
++    rows.append({"방식": f"3단계 ({REVIEW_T}/{VIOL_T}) ← 우리", "위반 Precision": s["precision"],
++                 "Recall": f"{s['recall']} (검토 필요 포함 {caught})", "잘못된 위반(FPR)": s["fpr"],
++                 "검토 필요 비율": round(float(review.mean()), 4)})
++    return rows
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--split", default="validation", choices=["validation", "test"])
++    ap.add_argument("--sample", type=int, default=None)
++    ap.add_argument("--skip", default="", help="쉼표로: badwords,llm,kanana,ours")
++    args = ap.parse_args()
++    skip = set(filter(None, args.skip.split(",")))
++
++    texts, y = load_kmhas_split(args.split, args.sample)
++    y_bin = to_binary(y)
++    prob = classifier_probs(texts)
++    prob_h = prob[:, HARMFUL_IDX].max(axis=1)
++
++    rows = []
++
++    def add(name, pred, extra=""):
++        if pred is None:
++            return
++        rows.append({"방법": name, **binary_scores(y_bin, pred), "비고": extra})
++        print(rows[-1])
++
++    if "badwords" not in skip:
++        add("금칙어 사전만", run_badwords(texts))
++    add("분류기만 (0.5)", prob_h >= 0.5)
++    if "kanana" not in skip:
++        add("Kanana Safeguard", run_kanana(texts), "8B bf16")
++    if "llm" not in skip:
++        add("단순 LLM", run_simple_llm(texts), "Gemini, RAG 없음")
++    if "ours" not in skip:
++        v, r = run_ours(texts)
++        add("우리 시스템 (위반만)", v, f"검토 필요 {int(r.sum())}건은 사람 확인")
++
++    info = run_info(split=args.split, n=len(texts), sample=args.sample, skip=sorted(skip))
++    save_md("a_baseline_compare.md", "베이스라인 비교 + RQ2",
++            [("베이스라인 (혐오·욕설 이진)", md_table(rows)),
++             ("RQ2: 2단계 vs 3단계 (분류기 확률 기준)", md_table(rq2(prob_h, y_bin)))], info)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/eval/a_run_consistency.py b/eval/a_run_consistency.py
+new file mode 100644
+index 0000000..dacc296
+--- /dev/null
++++ b/eval/a_run_consistency.py
+@@ -0,0 +1,77 @@
++"""일관성 실험 (W9 A, 4번)
++
++1) 같은 글을 N번(기본 5) 돌렸을 때 판정이 그대로인가
++2) 표현만 바꾼 글(동의어·어순·난독화)에서도 같은 판정인가
++
++입력: eval/data/consistency.jsonl — 한 줄에 하나
++    {"id": "c01", "text": "원문", "variants": ["동의어로 바꾼 글", "어순 바꾼 글", "ㅅㅂ→시1발 같은 난독화"]}
++
++    python -m eval.a_run_consistency --repeat 2 --limit 3     # 스크립트 확인 (지금)
++    python -m eval.a_run_consistency                          # W9 최종 (× 5회)
++
++결과: results/a_consistency.md
++⚠️ Gemini는 temperature 0이어도 조금 흔들릴 수 있음 → 결과에 모델 이름·실행 날짜가 같이 저장됨
++"""
++import argparse
++import json
++from collections import Counter
++
++from eval.a_eval_common import ROOT, md_table, run_info, save_md
++
++DATA = ROOT / "eval" / "data" / "consistency.jsonl"
++
++
++def signature(res: dict) -> tuple:
++    """비교 기준: 전체 판정 + (유형, 판정) 묶음 + 근거 doc_id 묶음"""
++    fs = res.get("findings", [])
++    return (
++        res.get("verdict"),
++        tuple(sorted((f["subtype"], f["verdict"]) for f in fs)),
++        tuple(sorted({e["doc_id"] for f in fs for e in f.get("evidence", [])})),
++    )
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--repeat", type=int, default=5)
++    ap.add_argument("--limit", type=int, default=None)
++    args = ap.parse_args()
++
++    from pipeline import run_pipeline
++    items = [json.loads(l) for l in DATA.read_text(encoding="utf-8").splitlines() if l.strip()]
++    items = items[: args.limit] if args.limit else items
++
++    rep_rows, var_rows = [], []
++    for it in items:
++        sigs = [signature(run_pipeline(it["text"])) for _ in range(args.repeat)]
++        top, n = Counter(sigs).most_common(1)[0]
++        rep_rows.append({
++            "id": it["id"],
++            "판정 일치": f"{Counter(s[0] for s in sigs).most_common(1)[0][1]}/{args.repeat}",
++            "판정+유형 일치": f"{Counter(s[:2] for s in sigs).most_common(1)[0][1]}/{args.repeat}",
++            "근거까지 일치": f"{n}/{args.repeat}",
++            "최빈 판정": top[0],
++        })
++        for j, v in enumerate(it.get("variants", [])):
++            vs = signature(run_pipeline(v))
++            var_rows.append({"id": f"{it['id']}-v{j + 1}", "원문 판정": top[0], "변형 판정": vs[0],
++                             "같음": "O" if vs[0] == top[0] else "X", "변형 글": v[:40]})
++        print(rep_rows[-1])
++
++    def rate(rows, key, full):
++        return round(sum(r[key] == full for r in rows) / max(len(rows), 1), 4)
++
++    full = f"{args.repeat}/{args.repeat}"
++    summary = [{
++        "반복 판정 일치율": rate(rep_rows, "판정 일치", full),
++        "반복 판정+유형 일치율": rate(rep_rows, "판정+유형 일치", full),
++        "반복 근거까지 일치율": rate(rep_rows, "근거까지 일치", full),
++        "변형 판정 일치율": rate(var_rows, "같음", "O"),
++    }]
++    info = run_info(n_items=len(items), repeat=args.repeat)
++    save_md("a_consistency.md", "일관성 실험",
++            [("요약", md_table(summary)), ("반복", md_table(rep_rows)), ("변형", md_table(var_rows))], info)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/eval/a_run_model.py b/eval/a_run_model.py
+new file mode 100644
+index 0000000..f0f3b0f
+--- /dev/null
++++ b/eval/a_run_model.py
+@@ -0,0 +1,79 @@
++"""분류 모델 버전 비교 (W9, 실행 B)
++
++여러 체크포인트를 같은 데이터로 평가 → macro/micro F1 + 라벨별 F1 + 라벨별 혼동 행렬 + APEACH 이진 F1
++
++    # 스크립트 확인 (지금): validation 50건
++    python -m eval.a_run_model --split validation --sample 50
++
++    # W9 최종 (한 번만): 공식 test 전체 + APEACH
++    python -m eval.a_run_model --split test --apeach
++
++결과: results/a_model_compare.md
++"""
++import argparse
++
++from sklearn.metrics import multilabel_confusion_matrix
++
++from eval.a_eval_common import (ROOT, binary_scores, classifier_probs, load_apeach, load_kmhas_split,
++                                md_table, run_info, save_md, to_binary, HARMFUL_IDX)
++from data.kmhas import LABEL_NAMES, LABEL_KO
++from models.metrics import evaluate
++
++# 비교할 모델 (이름 → 체크포인트). W9 최종은 v1 · v5 두 개만 (B가 수정)
++MODELS = {
++    "v1 KcELECTRA": ROOT / "checkpoints" / "v1" / "final",
++    "v3 KcELECTRA+cw": ROOT / "checkpoints" / "v3" / "final",
++    "v5 (채택)": ROOT / "checkpoints" / "v5" / "final",
++}
++THRESHOLD = 0.5   # 라벨 F1용 (models/metrics.evaluate 기본값과 같게)
++
++
++def confusion_rows(y, pred):
++    """라벨마다 TP·FP·FN·TN — 어떤 대상을 놓치거나 잘못 잡는지"""
++    rows = []
++    for name, ko, m in zip(LABEL_NAMES, LABEL_KO, multilabel_confusion_matrix(y, pred)):
++        (tn, fp), (fn, tp) = m
++        rows.append({"라벨": f"{name}({ko})", "TP": tp, "FP": fp, "FN": fn, "TN": tn})
++    return rows
++
++
++def main():
++    ap = argparse.ArgumentParser()
++    ap.add_argument("--split", default="validation", choices=["validation", "test"])
++    ap.add_argument("--sample", type=int, default=None)
++    ap.add_argument("--apeach", action="store_true", help="APEACH 이진 평가도 같이")
++    args = ap.parse_args()
++    if args.split == "test":
++        print("⚠️ 공식 test로 평가해요. W9 최종 평가 때 한 번만 쓰기로 했어요.")
++
++    texts, y = load_kmhas_split(args.split, args.sample)
++    if args.apeach:
++        a_texts, a_y = load_apeach(args.sample)
++
++    summary, per_label, sections = [], [], []
++    for name, ckpt in MODELS.items():
++        if not ckpt.exists():
++            print(f"[skip] {name}: {ckpt} 없음")
++            continue
++        print(f"\n=== {name} ===")
++        prob = classifier_probs(texts, ckpt)
++        r = evaluate(y, prob, threshold=THRESHOLD, show=False)
++        bin_pred = (prob[:, HARMFUL_IDX] >= THRESHOLD).any(axis=1)          # 혐오·욕설 라벨 하나라도 넘으면 1
++        row = {"모델": name, "macro F1": round(r["macro_f1"], 4), "micro F1": round(r["micro_f1"], 4),
++               "K-MHaS 이진 F1": binary_scores(to_binary(y), bin_pred)["f1"]}
++        if args.apeach:
++            ap_prob = classifier_probs(a_texts, ckpt)
++            row["APEACH 이진 F1"] = binary_scores(a_y, (ap_prob[:, HARMFUL_IDX] >= THRESHOLD).any(1))["f1"]
++        summary.append(row)
++        per_label.append({"모델": name, **{k: round(v, 3) for k, v in r["per_label_f1"].items()}})
++        pred = (prob >= THRESHOLD).astype(int)
++        sections.append((f"{name} 라벨별 혼동 (임계값 {THRESHOLD})", md_table(confusion_rows(y, pred))))
++        print(row)
++
++    info = run_info(split=args.split, n=len(texts), sample=args.sample, threshold=THRESHOLD)
++    save_md("a_model_compare.md", "분류 모델 버전 비교",
++            [("요약", md_table(summary)), ("라벨별 F1", md_table(per_label))] + sections, info)
++
++
++if __name__ == "__main__":
++    main()
+-- 
+2.43.0
+

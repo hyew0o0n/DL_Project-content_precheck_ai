@@ -1,0 +1,100 @@
+﻿id,industry,old_brand,old_text,new_brand,new_text,new_source_url,reason
+adn001,beauty,올리브영,최대 70% 할인,아모레베이직,[아모레베이직] 블프기념 최대 40% OFF,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15347,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn002,beauty,이니스프리,지금 라이브에서 최대 혜택!,설화수,[설화수] 자음생&윤조 홀리데이 에디션,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15342,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn003,fashion,무신사,챔피온 10% 추가 할인,무신사,오프라인에서 즐기는 무진장 쇼핑 가이드,https://www.musinsa.com/content/1566699932019111639,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn004,fashion,무신사,온 & 오프 페스티벌 선착순 10% 장바구니 쿠폰,무신사,"겨울 쇼핑의 시작, 무신사 무진장 라이브",https://www.musinsa.com/content/1568059139668460537,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn006,travel,NOL,최대 7만원 선착순 쿠폰,여기어때,11월 국내숙소 쿠폰팩,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn007,travel,여기어때,섬 지역 인기 호텔 최대 88% 특가,여기어때,11월 해외여행 쿠폰팩,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn008,education,패스트캠퍼스,30% 쿠폰으로 원하는 강의 할인 받고 시작,패스트캠퍼스,오늘의 특가 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn009,food_beverage,스타벅스,Glaze Your Day,파리바게뜨,"💌11월, 파바의 특별한 혜택🥳",https://www.paris.co.kr/promotion/pb-benefit-nov-2026/,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn010,culture,CGV,"한 편 보면, 다음 영화 5천원 할인!",알라딘,"[읽는다는 것] 이벤트 대상 도서 포함 국내도서 2만원이상 구매 시, 본투리드 북앤드",https://www.aladin.co.kr/events/wevent.aspx?EventId=318843,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn011,beauty,이니스프리,환절기 크림 최대 50% 특가,라네즈,[라네즈] NEW 홀리데이 립 케어,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15198,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn012,beauty,이니스프리,슈퍼 레티놀 기획전 ~40% + 추가 증정,에이피뷰티,[에이피뷰티] 홀리데이 VIP기프트 기획전,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15185,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn013,beauty,이니스프리,폼클렌징/선케어/팩 최대 50% 특가!,바이탈뷰티,[바이탈뷰티] 슈퍼콜라겐 PDRN,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15229,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn014,fashion,유니클로,네이버페이로 7만원 이상 결제 시 선착순 1천원 즉시 할인,무신사,에디터가 추천하는 무진장 이벤트 모음,https://www.musinsa.com/content/1569620026770970604,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn015,fashion,튜드먼트·무신사,팝업 할인 최대 40% 할인,무신사,무신사 무진장 단독 하루특가 8선,https://www.musinsa.com/content/1570705604208121076,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn016,fashion,튜드먼트·무신사,오프라인 추가 10% 할인,무신사,할인율로 고르는 무신사 무진장 겨울 아우터,https://www.musinsa.com/content/1568059379188383846,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn017,food_beverage,스타벅스,스타벅스 삼성카드 11월 혜택,파리바게뜨,🍰2026 홀리데이 케이크🎄 최대 30% 혜택❄️,https://www.paris.co.kr/promotion/holiday-2026-preorder/,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn018,food_beverage,스타벅스,온라인 스토어 쓱데이 Sweet Wonderland,파리바게뜨,🍫초코 딥하게 파바💙초코 제품 구매 응모 이벤트🎁,https://www.paris.co.kr/promotion/choco-deep-pb-event/,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn019,food_beverage,스타벅스,Christmas 1 프로모션,파리바게뜨,"🐝우리 벌꿀 카스테라 구매 시, 🍞호두파운드 케익 증정!",https://www.paris.co.kr/promotion/buy-silkyrollcake-get-walnutpoundcake-nov-2026/,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn020,travel,네이버페이·여기어때,여기어때 국내숙소 4천원 즉시할인,여기어때,여기어때 국내 블랙위크,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn021,travel,네이버페이·대한항공,대한항공에서 50만원 이상 결제 시 최대 4만원 적립 이벤트,여기어때,남부권 달빛 스테이,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn022,travel,네이버페이·트립닷컴,트립닷컴에서 Npay로 20만원 이상 결제 시 3천원 적립 혜택,여기어때,섬진강 4개시군 프로모션,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn023,education,패스트캠퍼스,총 10만원 쿠폰팩으로 원하는 강의 할인 받고 시작,패스트캠퍼스,클로드 내 동료가 돼라 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn024,education,패스트캠퍼스,단과 강의 20% 할인 쿠폰,패스트캠퍼스,평생소장 자유이용권 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn025,electronics,삼성전자,삼성카드 특별 결제일 할인 최대 10%,삼성전자,Galaxy Z Fold8 즉시 할인 5% + New 갤럭시 AI 구독클럽,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn026,electronics,삼성전자,Galaxy Z Flip8 즉시 할인 9%,삼성전자,Galaxy Z Flip8 즉시 할인 5% + New 갤럭시 AI 구독클럽,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn027,electronics,삼성전자,케이스&액세서리 30% 할인 쿠폰,삼성전자,The Freestyle+ 출시 기념 프로모션,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn028,culture,CGV,이방인 포스터 증정 상영회,알라딘,책책책! 책을 읽읍시다 리턴즈 방영 도서 + 눈사람 머그,https://www.aladin.co.kr/events/wevent.aspx?EventId=318913,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn029,app_service,네이버페이·KREAM,크림 최대 15만원 적립,네이버페이,올리브영에서 Npay로 9만원 이상 결제 시 4천원 적립 이벤트 (11월),https://pay.naver.com/member/notice/200022301?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn030,app_service,네이버페이·이랜드몰,20만원 이상 결제 시 Npay 포인트 5천원 적립,네이버페이,이케아에서 20만원 이상 결제 시 4천원 적립 (11월),https://pay.naver.com/member/notice/200022196?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn031,beauty,이니스프리,"선착순, 한정수량 그린티세럼 소용량 증정!",프리메라,[프리메라] 트러블 걱정 없는 퍼펙트 클렌징!,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15223,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn032,beauty,이니스프리,BC카드 마이태그하고 5천원 결제일 할인!,에스트라,[에스트라] 민감피부는 클렌징도 민감하니까! SNS 품절대란 클렌징 모음,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15219,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn033,beauty,이니스프리,겨울 보습템 특가☃️ ~50%+증정 혜택,에스쁘아,[에스쁘아] Winter’s Holiday Make-up,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15212,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn034,beauty,더페이스샵,더페이스샵 20%,이니스프리,[이니스프리] 다마고치 에디션 런칭,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15207,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn035,beauty,더페이스샵,색조 메이크업 20%,아이오페,[아이오페] 레티놀의 시작과 기준,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15194,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn036,beauty,더페이스샵,더테라피 20%,헤라,"[헤라] 차가운 계절, 꼭 필요한 집중 리페어",https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15183,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn037,beauty,아모레베이직,블프기념 최대 40% OFF,일리윤,[일리윤] 스페셜케어 위크,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15231,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn038,beauty,라네즈,NEW 홀리데이 립 케어,에뛰드,[에뛰드] 블랙프라이데이 SALE,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15213,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn039,beauty,설화수,자음생&윤조 홀리데이 에디션,메이크온,[메이크온] 젬소노테라피 스페셜 위크,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=14546,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn040,beauty,에이피뷰티,홀리데이 VIP기프트 기획전,샤워타임,[샤워타임] 11월의 헤어바디 BEST,https://www.amoremall.com/kr/ko/display/event_detail?planDisplaySn=15232,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn041,fashion,무신사,26 가을 신상 위크,무신사,"단 29시간의 기회, 무진장 오프닝 하루특가",https://www.musinsa.com/content/1569578594903381827,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn042,fashion,무신사,가을 신상 위크 15% 쿠폰,무신사,온라인과 오프라인을 넘나드는 쇼핑 축제,https://www.musinsa.com/content/1552157690223666052,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn043,fashion,무신사,무신사 추석 빅세일,무신사,겨울을 그리는 세 브랜드,https://www.musinsa.com/content/1561967658460867683,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn044,fashion,무신사,라이브 전용 20% 쿠폰 혜택,무신사·롯데리아,버거 박스를 열면 시작되는 무신사 무진장,https://www.musinsa.com/content/1567055107573873687,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn045,fashion,무신사,신규 가입 한정 혜택,허그유어스킨·무신사,허그유어스킨 x 윤비누 에디션 신상 발매,https://www.musinsa.com/content/1574317193049400043,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn046,fashion,무신사,회원가입 축하 할인 쿠폰 20%,무신사·SKT air,무신사 무진장 x SKT air,https://www.musinsa.com/content/1572161434945079752,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn047,fashion,스파오,MEMBERS WEEK,무신사·보일테일,크리에이터의 일상 속 보일테일,https://www.musinsa.com/content/1572183648009570931,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn048,fashion,스파오,멤버스 쿠폰 15%,무신사,무신사 무진장 26 겨울 블랙프라이데이,https://www.musinsa.com/content/1569521073297955688,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn049,fashion,스파오,생일 축하 전용 쿠폰,유니클로,"감사의 마음을 더 길게, 2주간 이어지는 유니클로 감사제",https://www.uniqlo.com/kr/corp/pressrelease/2026/11/_uniqlo_kanshasai_26FW.html,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn050,fashion,EQL,EQL 6% 할인,스파오,생일 축하 전용 쿠폰,https://www.spao.com/h/member-benefit,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn051,food_beverage,스타벅스,스타벅스 블랙프라이데이,파리바게뜨,"PLAY윈터팝▶ 변온 매직 머그컵☃️ 4,900원💙",https://www.paris.co.kr/promotion/2026_pb_magic_mug/,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn052,food_beverage,스타벅스,2026 WINTER e-FREQUENCY 증정품 안내,이디야커피,이디야 X 데못죽 콜라보 한눈에 보기,https://ediya.com/contents/event.html?Ctg=&bbs_section=view&idx=461&page=1&tb_name=event,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn053,food_beverage,스타벅스,11월 금·토·일 딜리버스 혜택,KFC,멤버스 올데이 치킨위크,https://www.kfckorea.com/promotion/promotionList/detail/1137,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn054,food_beverage,스타벅스,11월 이달의 샌드위치,KFC,THE MISSION : 친구초대,https://www.kfckorea.com/promotion/promotionlist/detail/1133,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn055,food_beverage,스타벅스,스타벅스 신한카드 청구할인 프로모션,스타벅스,스타벅스 블랙프라이데이,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3644,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn056,food_beverage,스타벅스,스타벅스 카드 충전 이벤트,스타벅스,스타벅스 카드 충전 이벤트,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3634,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn057,food_beverage,맥도날드,봄 시즌 한정 간식이 1500원부터!,스타벅스,11월 금·토·일 딜리버스 혜택,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3618,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn058,food_beverage,맥도날드,9900원으로 즐기는 맥드라이브 스마트 팩!,스타벅스,11월 이달의 샌드위치,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3611,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn059,food_beverage,맥도날드,여름 씨푸드의 맛! NEW 씨푸드 버거,스타벅스,스타벅스 신한카드 청구할인 프로모션,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3610,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn060,food_beverage,맥도날드,망고 맥피즈로 달콤 상큼 리프레시!,스타벅스,홀리데이 시즌 한정 미니 백,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3607,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn061,food_beverage,맥도날드,고추장 버터 세트 + 맥너겟 + 디핑 소스,스타벅스,HELLO KITTY 프로모션,https://www.starbucks.co.kr/whats_new/campaign_view.do?pro_seq=3626,기존 PAYCO 쿠폰표의 합성 문구를 공식 게시 제목 원문으로 교체
+adn062,travel,여기어때,11월 국내숙소 쿠폰팩,여기어때,인기 해외투어 최대 할인 특가,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn063,travel,여기어때,여기어때 국내 블랙위크,여기어때,국내여행 오픈런,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn064,travel,여기어때,해외투어 리뷰이벤트,여기어때,해외여행 오픈런,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn065,travel,여기어때,10월 더블쿠폰 핫세일,여기어때,11월 리뷰왕 이벤트,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn066,travel,여기어때,프라이빗 패키지 우리만어때,여기어때,해외 투어 최저가 보상제,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn067,travel,여기어때,국내여행 오픈런,여기어때,해외투어 리뷰이벤트,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn068,travel,여기어때,해외여행 오픈런,여기어때,진에어 라이브 방송,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn069,travel,여기어때,해외 투어 최저가 보상제,여기어때,11월 진에어 국내항공 프로모션,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn070,travel,NOL,최대70% 겨울여행 제철할인,여기어때,11월 제주항공 국내항공 프로모션,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn071,travel,NOL,[하이원리조트&X6+시즌패스] 겨울 여행 단독 특가,여기어때,11~12월 대한항공 국내항공 프로모션,https://www.yeogi.com/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn072,education,패스트캠퍼스,주제별 추천 강의 & 패키지 할인전,패스트캠퍼스,블랙프라이데이 1+1+1 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn073,education,패스트캠퍼스,오늘의 특가 UP TO 90%,패스트캠퍼스,2027 패캠 구독제 얼리버드 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn074,education,패스트캠퍼스,신규 회원 첫 강의 수강 지원금,패스트캠퍼스,10월 13주년 레드카펫 위크 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn075,education,패스트캠퍼스,평생소장 강의 1개 사면 2개 더,패스트캠퍼스,10월 정주행 지원금(쿠폰) 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn076,education,클래스101,"월 1만원대로 6,200+ 클래스 무제한 수강",패스트캠퍼스,10월 1+3 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn077,education,클래스101,2026 블랙 프라이데이,패스트캠퍼스,10월 2027 패캠구독제 슈퍼 얼리버드 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn078,education,인프런,프로그래밍 시작하기 : 파이썬 입문 25% 할인,패스트캠퍼스,10월 GPT 구독권 프로모션 이벤트,https://fastcampus.co.kr/event,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn079,electronics,삼성전자,Samsung Week,삼성전자,TV Samsung Week 인기 모델 할인 쿠폰과 카드사 결제일 할인 혜택,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn080,electronics,삼성전자,TV 인기 모델 할인 쿠폰,삼성전자,삼성 AI 구독 페스티벌 최대 20% 혜택과 구독료 지원 최대 6개월 상당 혜택,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn081,electronics,삼성전자,The Freestyle+ 출시 기념 프로모션,삼성전자,Galaxy XR Explorer Pack 전용 컨텐츠 7종 최대 12개월 이용권 증정,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn082,electronics,삼성전자,New AI 콤보 사전 구매 혜택,삼성전자,갤럭시 버즈 온 구매 고객 전용 케이스 30% 할인 쿠폰,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn083,electronics,JBL,JBL 80주년 특별 기획전,삼성전자,Bespoke 주방가전 Samsung Week,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn084,electronics,삼성전자,삼성 AI 구독 페스티벌,JBL·삼성전자,JBL 80주년 특별 기획전,https://www.samsung.com/sec/shop/eventList/,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn085,culture,알라딘,11월 음반 전종 쿠폰 이벤트,알라딘,천재교육 초등 해결의 법칙 + 제트라인 볼펜,https://www.aladin.co.kr/events/wevent.aspx?EventId=318871,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn086,culture,알라딘,올해의 책 투표하고 적립금 최대 2천원,알라딘,[단독] 대셔 아크릴 키링,https://www.aladin.co.kr/events/wevent.aspx?EventId=318872,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn087,culture,알라딘,쇼핑앱 접속시 1천원 적립금 증정 이벤트,알라딘,퀴즈 맞히고 유아·어린이·초등참고서 분야 전용 깜짝 적립금 받으세요.,https://www.aladin.co.kr/events/wevent.aspx?EventId=318819,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn088,culture,알라딘,외국도서 할인전,알라딘,마천 초등학교 시리즈 + 손오공 아크릴 펜,https://www.aladin.co.kr/events/wevent.aspx?EventId=314517,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn089,culture,알라딘,2026 원서 반값,알라딘,[단독] 우리들의 언더랜드 김지영 작가 신간 알림 & 기대평 + 1천 원 적립금 (추첨),https://www.aladin.co.kr/events/wevent.aspx?EventId=318867,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn090,culture,YES24 티켓,뮤지컬 겨울왕국 한국 초연 할인 쿠폰,알라딘,모두를 위한 에너지 전환 댓글 이벤트 + 1천원 적립금 (추첨),https://www.aladin.co.kr/events/wevent.aspx?EventId=318878,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn091,culture,YES24 티켓,뮤지컬 사의찬미 S/A석 40% 할인,알라딘,[단독] 매주 금토일 딱 3일간 최대 40% 할인 + 바다동물 풀벡카/아기상어 컵/목욕용 크레용,https://www.aladin.co.kr/events/wevent.aspx?EventId=318792,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn092,culture,YES24 티켓,문화가 있는 날 할인 20%,알라딘,"이벤트 대상 도서 포함 국내도서 2만원 이상 구매 시, 고양이 베드테이블",https://www.aladin.co.kr/events/wevent.aspx?EventId=318621,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn093,app_service,Npay,올리브영 Npay 9만원 이상 결제 시 4천원 적립,네이버페이,엔스테이션몰에서 10만원 이상 결제 시 1만원 즉시할인 (11월),https://pay.naver.com/member/notice/200022236?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn094,app_service,Npay,진에어 20만원 이상 결제 시 최대 2만원 적립·할인,네이버페이,[롯데월드·서울스카이] 네이버페이로 결제하면 추첨을 통해 1천원 적립! (11/25~12/25),https://pay.naver.com/member/notice/200022300?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn095,app_service,Npay,다이슨 Npay 결제하고 캐시백 적립,네이버페이,휠라에서 11월 Npay 즉시할인 이벤트 안내,https://pay.naver.com/member/notice/200022253?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn096,app_service,Npay,휠라 11월 Npay 즉시할인 이벤트,네이버페이,뉴발란스 온라인스토어에서 20만원 이상 결제 시 5천원 즉시할인 (11월),https://pay.naver.com/member/notice/200022271?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn097,app_service,PAYCO,최대 2배 할인율 부스트업 강화 쿠폰 뽑기,네이버페이,다이슨에서 Npay 결제하고 캐시백 적립 (11월) 슈퍼소닉 뉴럴 헤어드라이어 (행사 일정 추가 11/19 update),https://pay.naver.com/member/notice/200022286?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn098,app_service,멜론,배민클럽 3개월 무료 이용권,네이버페이,진에어에서 20만원 이상 결제 시 최대 2만원 적립+할인 혜택 안내(11월),https://pay.naver.com/member/notice/200022205?headerType=back,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn099,app_service,멜론,메가박스 매월 4천원 할인,네이버페이,트리니티항공에서 40만원 이상 결제 시 최대 4만원 적립 이벤트(11월),https://pay.naver.com/member/notice/?categoryCode=EVENT,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"
+adn100,app_service,당근,당근 동네가게 개업패키지,네이버페이,NOL 해외투어티켓에서 10만원 이상 결제 시 2천원 적립 (11월 2차),https://pay.naver.com/member/notice/?categoryCode=EVENT,"기존 데이터의 검증 불확실성 제거, 공식 행사/쿠폰 목록의 근거 있는 항목으로 대체"

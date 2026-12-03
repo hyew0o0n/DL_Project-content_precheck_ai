@@ -22,7 +22,6 @@ from models.metrics import evaluate
 # 비교할 모델 (이름 → 체크포인트). W9 최종은 v1 · v5 두 개만 (B가 수정)
 MODELS = {
     "v1 KcELECTRA": ROOT / "checkpoints" / "v1" / "final",
-    "v3 KcELECTRA+cw": ROOT / "checkpoints" / "v3" / "final",
     "v5 (채택)": ROOT / "checkpoints" / "v5" / "final",
 }
 THRESHOLD = 0.5   # 라벨 F1용 (models/metrics.evaluate 기본값과 같게)

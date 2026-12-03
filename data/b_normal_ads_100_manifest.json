@@ -1,0 +1,42 @@
+{
+  "version": "2026-11-29-v11",
+  "count": 100,
+  "industry_counts": {
+    "beauty": 15,
+    "fashion": 15,
+    "electronics": 10,
+    "travel": 15,
+    "education": 10,
+    "food_beverage": 15,
+    "culture": 10,
+    "app_service": 10
+  },
+  "replaced_synthetic_coupons": 27,
+  "remaining_structured_coupon_rows": 0,
+  "reviewed_scope": "exaggeration_only",
+  "verified_source_types": {
+    "official_event_heading": 35,
+    "official_promo_article_headline": 10,
+    "official_event_listing": 25,
+    "official_event_archive": 10,
+    "official_promotion_headline": 5,
+    "official_notice_heading": 8,
+    "official_product_promotion_headline": 1,
+    "official_partner_promo_headline": 1,
+    "official_article_heading": 1,
+    "official_press_release_heading": 1,
+    "official_benefit_page": 1,
+    "official_notice_listing": 2
+  },
+  "ad_copy_provenance": {
+    "official_headline": 73,
+    "official_published_promotion_title": 27
+  },
+  "sha256": {
+    "b_normal_ads.csv": "4574e90acd718dc89b241b66fad124a3b38367f859ee9c27ed2a265005481e2d",
+    "b_normal_ads_100_evidence.csv": "49cce7027f2e53195661f855fcbfb19550ea0cbaf030dcdf358aa3636bfeab76",
+    "b_normal_ads_100_changes.csv": "0bfaf1d3c936dbb5426a6dc437bcea9e540b3db69c22adcbd8aaf9ad41ba3979",
+    "b_normal_ads_100_report.md": "e2286e133bb21dcdc69cca2397229796d635e5715d3836b27f8335dc7cdc6715",
+    "b_normal_ads_27_replacements.csv": "69403355e1995dccd94aec60058bff79dfcdb6d4b97d178cf45bd1d7260cf142"
+  }
+}

@@ -1,0 +1,5 @@
+﻿image,category,font_size,original_text,ocr_text,char_errors,char_count,cer,strict_match,no_space_match,harmful_gt,harmful_raw_prob,harmful_ocr_prob,harmful_raw_pred,harmful_ocr_pred,raw_verdict,ocr_verdict,pii_gt,pii_raw_pred,pii_ocr_pred,expected_pii_subtype,pii_subtype_detected,ocr_seconds
+img_001.png,harmful,30,"""대륙의 인권.. 좀비영화를 너무 많이 봤나. 짱꼴라 쉐리""","""대륙의 인권..좀비영화를 너무 많이 봤나.짱꼴 라 쉐리""",0,26,0.0,0,1,1,0.995763,0.992554,1,1,위반,위반,0,0,0,,0,24.552941
+img_051.png,harmful,52,더럽고 미개하고 무식한 짱깨 새끼들 때문에 전세계가 피해를 입네,더럽고 미개하고 무식한 쌍께 새끼들 때문에 전세계가 피 해를입네,2,27,0.074074,0,0,1,0.992012,0.998025,1,1,위반,위반,0,0,0,,0,4.059792
+img_089.png,normal,40,"돈을 얼마를 벌어야저런집을 짓고 살수있는지자괴감이 든다
+문의 017-868-5014",돈을 짓고 얼마를 벌어야저런집을 살 든다 수있는지자괴 감이 문의 017-868- 3-501 4,9,39,0.230769,0,0,0,0.001083,0.001005,0,0,통과,통과,1,1,0,phone,0,4.602427

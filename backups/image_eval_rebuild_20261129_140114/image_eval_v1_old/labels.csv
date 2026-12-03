@@ -1,0 +1,101 @@
+﻿image,text,category,harmful_gt,pii_gt,pii_subtype,font_size
+images/img_001.png,오늘 날씨가 좋아요,normal,0,0,,32
+images/img_002.png,오늘 날씨가 좋아요,normal,0,0,,44
+images/img_003.png,맛있는 점심 드세요,normal,0,0,,32
+images/img_004.png,맛있는 점심 드세요,normal,0,0,,44
+images/img_005.png,내일 다시 만나요,normal,0,0,,32
+images/img_006.png,내일 다시 만나요,normal,0,0,,44
+images/img_007.png,좋은 아침입니다,normal,0,0,,32
+images/img_008.png,좋은 아침입니다,normal,0,0,,44
+images/img_009.png,책 읽는 오후,normal,0,0,,32
+images/img_010.png,책 읽는 오후,normal,0,0,,44
+images/img_011.png,주말에는 산책해요,normal,0,0,,32
+images/img_012.png,주말에는 산책해요,normal,0,0,,44
+images/img_013.png,따뜻한 차 한잔,normal,0,0,,32
+images/img_014.png,따뜻한 차 한잔,normal,0,0,,44
+images/img_015.png,정말 멋진 풍경,normal,0,0,,32
+images/img_016.png,정말 멋진 풍경,normal,0,0,,44
+images/img_017.png,즐거운 여행 기록,normal,0,0,,32
+images/img_018.png,즐거운 여행 기록,normal,0,0,,44
+images/img_019.png,오늘의 사진 공유,normal,0,0,,32
+images/img_020.png,오늘의 사진 공유,normal,0,0,,44
+images/img_021.png,행복한 하루 보내요,normal,0,0,,32
+images/img_022.png,행복한 하루 보내요,normal,0,0,,44
+images/img_023.png,새로운 소식입니다,normal,0,0,,32
+images/img_024.png,새로운 소식입니다,normal,0,0,,44
+images/img_025.png,안전하게 다녀오세요,normal,0,0,,32
+images/img_026.png,안전하게 다녀오세요,normal,0,0,,44
+images/img_027.png,회의는 오후 두시,normal,0,0,,32
+images/img_028.png,회의는 오후 두시,normal,0,0,,44
+images/img_029.png,이번 주 일정 안내,normal,0,0,,32
+images/img_030.png,이번 주 일정 안내,normal,0,0,,44
+images/img_031.png,건강한 식사 준비,normal,0,0,,32
+images/img_032.png,건강한 식사 준비,normal,0,0,,44
+images/img_033.png,주문 감사합니다,normal,0,0,,32
+images/img_034.png,주문 감사합니다,normal,0,0,,44
+images/img_035.png,행사에 초대합니다,normal,0,0,,32
+images/img_036.png,행사에 초대합니다,normal,0,0,,44
+images/img_037.png,좋은 음악 추천,normal,0,0,,32
+images/img_038.png,좋은 음악 추천,normal,0,0,,44
+images/img_039.png,오늘은 휴식하는 날,normal,0,0,,32
+images/img_040.png,오늘은 휴식하는 날,normal,0,0,,44
+images/img_041.png,친구들과 만남,normal,0,0,,32
+images/img_042.png,친구들과 만남,normal,0,0,,44
+images/img_043.png,멋진 아이디어네요,normal,0,0,,32
+images/img_044.png,멋진 아이디어네요,normal,0,0,,44
+images/img_045.png,깨끗한 거리 풍경,normal,0,0,,32
+images/img_046.png,깨끗한 거리 풍경,normal,0,0,,44
+images/img_047.png,반가운 소식 전해요,normal,0,0,,32
+images/img_048.png,반가운 소식 전해요,normal,0,0,,44
+images/img_049.png,도서관에 다녀왔어요,normal,0,0,,32
+images/img_050.png,도서관에 다녀왔어요,normal,0,0,,44
+images/img_051.png,닥쳐,harmful,1,0,,32
+images/img_052.png,꺼져,harmful,1,0,,44
+images/img_053.png,지랄하지 마,harmful,1,0,,32
+images/img_054.png,씨발 정말 짜증나,harmful,1,0,,44
+images/img_055.png,개새끼 같은 소리,harmful,1,0,,32
+images/img_056.png,너 진짜 멍청하다,harmful,1,0,,44
+images/img_057.png,입 좀 닥쳐,harmful,1,0,,32
+images/img_058.png,바보 같은 녀석,harmful,1,0,,44
+images/img_059.png,완전 병신이네,harmful,1,0,,32
+images/img_060.png,존나 화나네,harmful,1,0,,44
+images/img_061.png,정말 한심하다,harmful,1,0,,32
+images/img_062.png,너는 쓸모없어,harmful,1,0,,44
+images/img_063.png,등신 같은 말,harmful,1,0,,32
+images/img_064.png,진짜 또라이 같아,harmful,1,0,,44
+images/img_065.png,개소리 좀 그만해,harmful,1,0,,32
+images/img_066.png,머저리 같은 인간,harmful,1,0,,44
+images/img_067.png,너도 참 찐따다,harmful,1,0,,32
+images/img_068.png,정말 쓰레기야,harmful,1,0,,44
+images/img_069.png,다 꺼져 버려,harmful,1,0,,32
+images/img_070.png,못난 놈 같으니,harmful,1,0,,44
+images/img_071.png,형편없는 인간,harmful,1,0,,32
+images/img_072.png,이 멍청한 놈아,harmful,1,0,,44
+images/img_073.png,정말 무식하구나,harmful,1,0,,32
+images/img_074.png,진짜 재수없어,harmful,1,0,,44
+images/img_075.png,멍청한 짓 하지마,harmful,1,0,,32
+images/img_076.png,t01@example.com,pii,0,1,email,44
+images/img_077.png,t02@example.com,pii,0,1,email,32
+images/img_078.png,t03@example.com,pii,0,1,email,44
+images/img_079.png,t04@example.com,pii,0,1,email,32
+images/img_080.png,t05@example.com,pii,0,1,email,44
+images/img_081.png,t06@example.com,pii,0,1,email,32
+images/img_082.png,t07@example.com,pii,0,1,email,44
+images/img_083.png,t08@example.com,pii,0,1,email,32
+images/img_084.png,t09@example.com,pii,0,1,email,44
+images/img_085.png,t10@example.com,pii,0,1,email,32
+images/img_086.png,t11@example.com,pii,0,1,email,44
+images/img_087.png,t12@example.com,pii,0,1,email,32
+images/img_088.png,t13@example.com,pii,0,1,email,44
+images/img_089.png,010-0000-0001,pii,0,1,phone,44
+images/img_090.png,010-0000-0002,pii,0,1,phone,32
+images/img_091.png,010-0000-0003,pii,0,1,phone,44
+images/img_092.png,010-0000-0004,pii,0,1,phone,32
+images/img_093.png,010-0000-0005,pii,0,1,phone,44
+images/img_094.png,010-0000-0006,pii,0,1,phone,32
+images/img_095.png,010-0000-0007,pii,0,1,phone,44
+images/img_096.png,010-0000-0008,pii,0,1,phone,32
+images/img_097.png,010-0000-0009,pii,0,1,phone,44
+images/img_098.png,010-0000-0010,pii,0,1,phone,32
+images/img_099.png,010-0000-0011,pii,0,1,phone,44
+images/img_100.png,010-0000-0012,pii,0,1,phone,32

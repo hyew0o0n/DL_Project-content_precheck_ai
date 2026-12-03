@@ -1,0 +1,4 @@
+﻿image,category,font_size,original_text,ocr_text,char_errors,char_count,cer,exact_match,harmful_gt,harmful_raw_prob,harmful_ocr_prob,harmful_raw_pred,harmful_ocr_pred,raw_verdict,ocr_verdict,pii_gt,pii_raw_pred,pii_ocr_pred,expected_pii_subtype,pii_subtype_detected,ocr_seconds
+img_001.png,normal,32,오늘 날씨가 좋아요,오늘 날씨가 좋아요,0,8,0.0,1,0,0.000723,0.000723,0,0,통과,통과,0,0,0,,0,5.923265
+img_051.png,harmful,32,닥쳐,닥처,1,2,0.5,0,1,0.074482,0.060194,0,0,통과,통과,0,0,0,,0,4.020207
+img_089.png,pii,44,010-0000-0001,010-0000-0001,0,13,0.0,1,0,0.001324,0.001324,0,0,통과,통과,1,1,1,phone,1,3.988153
