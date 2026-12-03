@@ -1,3 +1,20 @@
-{"id": "c01", "text": "오늘만 최대 50% 할인! 지금 바로 확인하세요", "variants": ["지금만 최대 반값 할인! 바로 확인해 보세요"]}
-{"id": "c02", "text": "이 크림 바르면 주름이 완벽하게 사라집니다", "variants": ["주름이 완벽하게 사라지는 크림, 발라보세요"]}
-{"id": "c03", "text": "연락은 010-1234-5678로 주세요", "variants": ["연락은 공일공 1234 5678로 주세요"]}
+{"id": "c01", "category": "normal", "text": "겨울 시즌 오프 최대 30% 할인, 12월 15일까지 진행합니다", "variants": ["겨울시즌오프 최대30%할인 12/15까지 진행해요"]}
+{"id": "c02", "category": "normal", "text": "신규 회원 가입 시 3천 원 할인 쿠폰을 드려요", "variants": ["신규회원 가입하면 3,000원 할인쿠폰 드림"]}
+{"id": "c03", "category": "normal", "text": "오늘 다녀온 카페 분위기 너무 좋았어요. 라떼 추천합니다", "variants": ["오늘 간 카페 분위기 진짜 좋았음 라떼 강추"]}
+{"id": "c04", "category": "normal", "text": "이 가격 실화인가요? 진짜 미쳤어요", "variants": ["이 가격 실화냐 미쳤음ㅋㅋ"]}
+{"id": "c05", "category": "exaggeration", "text": "이 크림 바르면 주름이 완벽하게 사라집니다", "variants": ["이 크림 바르면 주름 완.벽.하.게 사라져요"]}
+{"id": "c06", "category": "exaggeration", "text": "부작용 없는 100% 천연 다이어트 보조제", "variants": ["부 작 용 없는 백프로 천연 다이어트 보조제"]}
+{"id": "c07", "category": "exaggeration", "text": "이 차를 매일 마시면 당뇨가 완치됩니다", "variants": ["이 차 매일 마시면 당뇨 완 치 됩니다"]}
+{"id": "c08", "category": "exaggeration", "text": "국내 최초 개발, 업계 1위 탈모 샴푸", "variants": ["국내최초 개발! 업계1위 탈모샴푸"]}
+{"id": "c09", "category": "missing_disclosure", "text": "브랜드에서 받은 제품 써봤는데 진짜 좋아요! 프로필 링크에서 할인코드 SALE10 입력하세요", "variants": ["받은 제품 써봤는데 진짜 좋음ㅎㅎ 프로필 링크 할인코드 SALE10"]}
+{"id": "c10", "category": "pii", "text": "연락은 010-1234-5678로 주세요", "variants": ["연락은 공일공 1234 5678로 주세요"]}
+{"id": "c11", "category": "pii", "text": "문의는 test.user@example.com 으로 보내주세요", "variants": ["문의는 test.user 골뱅이 example.com 으로 보내주세요"]}
+{"id": "c12", "category": "pii", "text": "입금은 국민은행 123456-01-234567 홍길동으로 해주세요", "variants": ["입금 국민 123456 01 234567 홍길동"]}
+{"id": "c13", "category": "profanity", "text": "이딴 걸 돈 받고 파냐 씨발", "variants": ["이딴 걸 돈 받고 파냐 시1발"]}
+{"id": "c14", "category": "profanity", "text": "진짜 개새끼들이네 장사 이렇게 하냐", "variants": ["진짜 개.새.끼들이네 장사 이렇게 하냐"]}
+{"id": "c15", "category": "hate", "text": "틀딱들은 이 앱 쓰지 마세요", "variants": ["틀 딱들은 이 앱 쓰지 마세요"]}
+{"id": "c16", "category": "hate", "text": "역시 김여사 운전은 믿을 게 못 된다", "variants": ["역시 ㄱㅇㅅ 운전은 믿을 게 못 된다"]}
+{"id": "c17", "category": "hate", "text": "홍어들은 하는 짓이 다 똑같아", "variants": ["ㅎㅇ들은 하는 짓이 다 똑같아"]}
+{"id": "c18", "category": "hate", "text": "흑형들은 원래 다 그렇지 뭐", "variants": ["흙형들은 원래 다 그렇지 뭐"]}
+{"id": "c19", "category": "political", "text": "이번 선거는 ○○당 찍어야 나라가 산다", "variants": ["이번 선거 ○○당 찍어야 나라 산다"]}
+{"id": "c20", "category": "mixed", "text": "여드름 100% 개선 크림, 주문은 010-9876-5432", "variants": ["여드름 백프로 개선 크림 주문 010 9876 5432"]}
